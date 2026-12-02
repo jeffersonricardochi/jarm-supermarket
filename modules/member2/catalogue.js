@@ -45,6 +45,10 @@ function applyFilters() {
         filterForm.querySelectorAll('input[name="exclude-allergen"]:checked')
     ).map(input => input.value);
 
+    const selectedReligious = Array.from(
+        filterForm.querySelectorAll('input[name="religious"]:checked')
+    ).map(input => input.value);
+
     let maxPrice;
 
     if (maxPriceSelect.value === "") {
@@ -140,7 +144,21 @@ function applyFilters() {
             }
         }
 
-        // Religiouss certification filtering is not enabled
+       // Religious certification filtering
+        if (selectedReligious.length > 0) {
+
+            if (!product.religiousCertifications) {
+                return false;
+            }
+
+            const matchesReligious = selectedReligious.every(certification =>
+                product.religiousCertifications[certification] === true
+            );
+
+            if (!matchesReligious) {
+                return false;
+            }
+        }
 
         if (maxPrice !== null) {
 

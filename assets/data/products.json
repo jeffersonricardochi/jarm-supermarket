@@ -15,6 +15,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": true,
@@ -47,6 +51,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": true,
@@ -79,6 +87,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": true,
@@ -111,6 +123,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": true,
@@ -143,6 +159,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": true,
@@ -175,6 +195,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": true,
@@ -206,6 +230,10 @@
       "vegetarian",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "gluten"
     ],
@@ -239,6 +267,10 @@
     "dietary": [
       "vegetarian"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "gluten",
       "milk",
@@ -277,6 +309,10 @@
       "vegetarian",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "gluten"
     ],
@@ -311,6 +347,10 @@
       "vegetarian",
       "gluten-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "milk"
     ],
@@ -343,6 +383,10 @@
       "vegetarian",
       "gluten-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "milk"
     ],
@@ -375,6 +419,10 @@
       "vegetarian",
       "gluten-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "milk"
     ],
@@ -407,6 +455,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": true,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": true,
@@ -437,6 +489,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "fish"
     ],
@@ -470,6 +526,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "egg"
     ],
@@ -503,6 +563,10 @@
       "vegetarian",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "gluten"
     ],
@@ -540,6 +604,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": false,
@@ -571,6 +639,10 @@
       "vegetarian",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "peanuts"
     ],
@@ -607,6 +679,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [
       "soy"
     ],
@@ -643,6 +719,10 @@
       "gluten-free",
       "dairy-free"
     ],
+    "religiousCertifications": {
+      "halal": null,
+      "kosher": null
+    },
     "allergens": [],
     "mayContain": [],
     "inStock": true,

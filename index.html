@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | JARM Supermarket</title>
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="modules/member1/home.css">
+    <script src="../../assets/js/shared_main.js" defer></script>
+    <script src="../../modules/member1/home.js" defer></script>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main id="main-content" class="site-container page-content">
+        <section class="welcome-banner">
+            <div class="site-container welcome-separation">
+                
+                <div class="welcome-text">
+                    <h1>Welcome!</h1>
+                    <h4>Pickup, Delivery, In-Store... The choice is yours!</h4>
+                </div>
+        
+                <div class="banner-options">
+                    <a href="modules/member1/deals.html" class="option-card">
+                        <img src="assets/images/welcome/discount.jpg" alt="">
+                        <span>Coupons &amp; Deals</span>
+                    </a>
+                    <a href="modules/member1/deals.html" class="option-card">
+                        <img src="assets/images/welcome/delivery.jpg" alt="">
+                        <span>Pickup or delivery</span>
+                    </a>
+                    <a href="modules/member1/deals.html" class="option-card">
+                        <img src="assets/images/welcome/pills.jpg" alt="">
+                        <span>Online Pharmacy</span>
+                    </a>
+        
+                </div>
+            </div>
+        </section>
+
+        <section class="main-banner">
+            <img 
+              src="assets/images/welcome/black-friday.jpg" 
+              alt="Special promotion black friday"
+            >
+        </section>
+
+        <section class="daily-products">
+            
+            <div class="site-container">
+                
+                <h2>Products of the Day</h2>
+                <p>Discover today's fresh picks.</p>
+                
+                <div class="cards-carousel">
+                    <button type="button" class="arrow-button prev" aria-label="Previous" onclick="moveCards(-1)">&#10094;</button>
+                  
+                    <div class="cards-track" id="cardsMove">
+                      <article class="product-card">
+                        <div class="product-card-img">
+                          <img src="assets/images/products/cherry-tomatoes.jpg" alt="Fresh tomatoes">
+                        </div>
+                        <div class="product-card-cover">
+                          <h3>Card 1</h3>
+                          <p>From Spain</p>
+                        </div>
+                      </article>
+                  
+                      <article class="product-card">
+                        <div class="product-card-img">
+                          <img src="assets/images/products/salmon-fillets.jpg" alt="Fresh tomatoes">
+                        </div>
+                        <div class="product-card-cover">
+                          <h3>Card 2</h3>
+                          <p>From Spain</p>
+                        </div>
+                      </article>
+                  
+                      <article class="product-card">
+                        <div class="product-card-img">
+                          <img src="assets/images/products/oat-drink.jpg" alt="Fresh tomatoes">
+                        </div>
+                        <div class="product-card-cover">
+                          <h3>Card 3</h3>
+                          <p>From Spain</p>
+                        </div>
+                      </article>
+                  
+                      <article class="product-card">
+                        <div class="product-card-img">
+                          <img src="assets/images/products/chickpeas.jpg" alt="Fresh tomatoes">
+                        </div>
+                        <div class="product-card-cover">
+                          <h3>Card 4</h3>
+                          <p>From Spain</p>
+                        </div>
+                      </article>
+                  
+                      <article class="product-card">
+                        <div class="product-card-img">
+                          <img src="assets/images/products/greek-yogurt.jpg" alt="Fresh tomatoes">
+                        </div>
+                        <div class="product-card-cover">
+                          <h3>Card 5</h3>
+                          <p>From Spain</p>
+                        </div>
+                      </article>
+                  
+                      <article class="product-card">
+                        <div class="product-card-img">
+                          <img src="assets/images/products/peanut-butter.jpg" alt="Fresh tomatoes">
+                        </div>
+                        <div class="product-card-cover">
+                          <h3>Card 6</h3>
+                          <p>From Spain</p>
+                        </div>
+                      </article>
+
+                      <article class="product-card">
+                        <div class="product-card-img">
+                          <img src="assets/images/products/frozen-berries.jpg" alt="Fresh tomatoes">
+                        </div>
+                        <div class="product-card-cover">
+                          <h3>Card 6</h3>
+                          <p>From Spain</p>
+                        </div>
+                      </article>
+                    </div>
+                  
+                    <button type="button" class="arrow-button next" aria-label="Next" onclick="moveCards(1)">&#10095;</button>
+                  </div>
+            </div>
+        </section>
+        <section class="social-assistance-banner">
+            <div class="social-assistance-banner-card">
+            <img src="assets/images/welcome/assistance.jpg">
+            <div class="social-assistance-banner-content">
+                <h2>Social assistance</h2>
+                <p>Social assistance description</p>
+                <button type="button" onclick="document.getElementById('popup1').showModal()">More information</button>
+            </div>
+            </div>
+        
+            <div class="social-assistance-banner-card">
+                <img src="assets/images/welcome/waste-food.jpg">
+                <div class="social-assistance-banner-content">
+                <h2>Zero food waste</h2>
+                <p>Zero food waste description</p>
+                <button type="button" onclick="document.getElementById('popup2').showModal()">More information</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="inclusion-banner" tabindex="0">
+            <img 
+              src="assets/images/welcome/autism.png" 
+              alt="Special autism-friendly quiet hours for grocery shopping"
+            >
+            <div class="inclusion-tooltip">
+              <p>Quiet Shopping Hours: Low lighting and reduced noise every Tuesday and Thursday from 2:00 PM to 4:00 PM for a calm grocery experience.</p>
+            </div>
+          </section>
+
+        <section class="recipes-section">
+            <div class="recipes-header">
+              <h2>Cook with us!</h2>
+              <a href="#" class="all-recipes-link">All recipes &#10095;</a>
+            </div>
+          
+            <div class="recipes-grid">
+              
+              <article class="recipe-card" role="button" tabindex="0" onclick="document.getElementById('recipeModal1').showModal()">
+                <img src="assets/images/recipes/roast-turkey.jpg" alt="Traditional Roast Turkey Crown">
+                <div class="recipe-card-body">
+                  <h3>Traditional Roast Turkey Crown</h3>
+                  <div class="recipe-tags">
+                    <span class="badge">Main</span>
+                    <span class="badge">&#9201; 1h20</span>
+                  </div>
+                </div>
+              </article>
+          
+              <article class="recipe-card" role="button" tabindex="0" onclick="document.getElementById('recipeModal2').showModal()">
+                <img src="assets/images/recipes/sugar-plums.jpg" alt="Old-Fashioned Sugar Plums">
+                <div class="recipe-card-body">
+                  <h3>Old-Fashioned Sugar Plums</h3>
+                  <div class="recipe-tags">
+                    <span class="badge">Sweet Treat</span>
+                    <span class="badge">&#9201; 15min</span>
+                  </div>
+                </div>
+              </article>
+          
+              <article class="recipe-card" role="button" tabindex="0" onclick="document.getElementById('recipeModal3').showModal()">
+                <img src="assets/images/recipes/bunuelos.jpg" alt="Mexican Buñuelos de Viento">
+                <div class="recipe-card-body">
+                  <h3>Mexican Buñuelos de Viento</h3>
+                  <div class="recipe-tags">
+                    <span class="badge">Dessert</span>
+                    <span class="badge">&#9201; 15min</span>
+                  </div>
+                </div>
+              </article>
+          
+              <article class="recipe-card" role="button" tabindex="0" onclick="document.getElementById('recipeModal4').showModal()">
+                <img src="assets/images/recipes/sorrel.png" alt="Caribbean Holiday Sorrel Punch">
+                <div class="recipe-card-body">
+                  <h3>Caribbean Holiday Sorrel Punch</h3>
+                  <div class="recipe-tags">
+                    <span class="badge">Drink</span>
+                    <span class="badge">&#9201; 20min</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+
+        <!-- Dialogs -->
+        <dialog id="popup1" class="simple-popup">
+            <h3>Social assistance 1</h3>
+            <p>Description</p>
+            <button type="button" onclick="document.getElementById('popup1').close()">Close</button>
+        </dialog>
+        
+        <dialog id="popup2" class="simple-popup">
+            <h3>Zero food waste 2</h3>
+            <p>Description</p>
+            <button type="button" onclick="document.getElementById('popup2').close()">Close</button>
+        </dialog>
+
+        <dialog id="recipeModal1" class="recipe-modal">
+            <div class="modal-content">
+            <h3>Traditional Roast Turkey Crown - Main</h3>
+            <h4>Ingredients:</h4>
+            <ul>
+                <li>1 turkey crown (approx. 2–2.5 kg)</li>
+                <li>50g softened butter</li>
+                <li>1 tbsp chopped thyme</li>
+                <li>Salt and pepper (to taste)</li>
+            </ul>
+            <h4>Steps:</h4>
+            <ol>
+                <li>Preheat your oven to 190°C.</li>
+                <li>Mix the herbs into the butter, then rub it generously all over the turkey skin and under the skin fold.</li>
+                <li>Season with salt and pepper.</li>
+                <li>Bake for 1 hour and 20 minutes.</li>
+            </ol>
+            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal1').close()">Close</button>
+            </div>
+        </dialog>
+        
+        <dialog id="recipeModal2" class="recipe-modal">
+            <div class="modal-content">
+            <h3>Old-Fashioned Sugar Plums - Sweet Treat</h3>
+            <h4>Ingredients:</h4>
+            <ul>
+                <li>1 cup walnuts (toasted)</li>
+                <li>1 cup prunes</li>
+                <li>1/2 cup dates</li>
+                <li>1/2 tsp cinnamon</li>
+                <li>Granulated sugar for rolling</li>
+            </ul>
+            <h4>Steps:</h4>
+            <ol>
+                <li>Mix the toasted walnuts, prunes and dates into a food processor until finely chopped.</li>
+                <li>Add the cinnamon along with a splash of honey.</li>
+                <li>Roll the dough into bite-sized balls and coat them in granulated sugar.</li>
+            </ol>
+            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal2').close()">Close</button>
+            </div>
+        </dialog>
+        
+        <dialog id="recipeModal3" class="recipe-modal">
+            <div class="modal-content">
+            <h3>Mexican Buñuelos de Viento - Dessert</h3>
+            <h4>Ingredients:</h4>
+            <ul>
+                <li>6 flour tortillas (skip making dough from scratch)</li>
+                <li>Neutral oil for frying</li>
+                <li>1/2 cup granulated sugar</li>
+                <li>1 tbsp ground cinnamon</li>
+            </ul>
+            <h4>Steps:</h4>
+            <ol>
+                <li>Whisk the sugar and cinnamon together in a shallow dish.</li>
+                <li>Cut the flour tortillas into quarters or festive shapes using a cookie cutter.</li>
+                <li>Fry the tortilla pieces for 30–45 seconds per side until puffed and golden brown.</li>
+                <li>Immediately remove the crisp tortillas and coat them with cinnamon-sugar.</li>
+            </ol>
+            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal3').close()">Close</button>
+            </div>
+        </dialog>
+        
+        <dialog id="recipeModal4" class="recipe-modal">
+            <div class="modal-content">
+            <h3>Caribbean Holiday Sorrel Punch - Drink</h3>
+            <h4>Ingredients:</h4>
+            <ul>
+                <li>4 hibiscus tea bags</li>
+                <li>1 thumb of fresh ginger (sliced)</li>
+                <li>1 cinnamon stick</li>
+                <li>2–3 tbsp sugar or honey</li>
+            </ul>
+            <h4>Steps:</h4>
+            <ol>
+                <li>Boil 4 cups of water and add the hibiscus, ginger slices, and cinnamon stick.</li>
+                <li>Cover the pot, and let it steep for 15 or more minutes (to taste).</li>
+                <li>Strain the liquid into a pitcher, stir in the sugar until dissolved, and chill in the fridge. Serve cold over ice.</li>
+            </ol>
+            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal4').close()">Close</button>
+            </div>
+        </dialog>
+        
+        <dialog id="recipeModal5" class="recipe-modal">
+            <div class="modal-content">
+            <h3>Christmas Mince Puffs - Sweet Treat</h3>
+            <h4>Ingredients:</h4>
+            <ul>
+                <li>2 rolls puff pastry</li>
+                <li>6 tbsp festive mincemeat or nut butter</li>
+                <li>1 egg yolk</li>
+            </ul>
+            <h4>Steps:</h4>
+            <ol>
+                <li>Roll out the pastry and use a cookie cutter to stamp out 12 gingerbread man or star shapes.</li>
+                <li>Fill &amp; Seal: Place 6 shapes on a baking tray, top each with 1 tbsp of filling, place the remaining pastry shapes on top, and press the edges sealed with a fork.</li>
+                <li>Bake: Brush the tops with egg yolk and bake at 200°C (400°F) for 16–18 minutes until puffed and deeply golden.</li>
+            </ol>
+            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal5').close()">Close</button>
+            </div>
+        </dialog>
+
+    </main>
+
+    <div id="footer"></div>
+
+</body>
+</html>

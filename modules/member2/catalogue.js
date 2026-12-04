@@ -242,6 +242,10 @@ function displayProducts(products) {
 
         const article = document.createElement("article");
 
+        const link = document.createElement("a");
+        link.className = "product-card-link";
+        link.href = "product.html?id=" + encodeURIComponent(product.id);
+
         const image = document.createElement("img");
         image.src = "../../" + product.image.replace(/^\/+/, "");
         image.alt = product.name;
@@ -269,7 +273,9 @@ function displayProducts(products) {
         stock.className = "product-stock";
         stock.textContent = product.inStock ? "In stock" : "Out of stock";
 
-        article.append(image, category, name, size, price, stock);
+        link.append(image, category, name, size, price, stock);
+
+        article.appendChild(link);
         item.appendChild(article);
         productGrid.appendChild(item);
     });

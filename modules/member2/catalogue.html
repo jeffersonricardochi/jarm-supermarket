@@ -3,6 +3,18 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Security-Policy"
+            content="
+                default-src 'self';
+                script-src 'self';
+                style-src 'self' https://cdnjs.cloudflare.com;
+                font-src 'self' https://cdnjs.cloudflare.com;
+                img-src 'self';
+                connect-src 'self';
+                object-src 'none';
+                base-uri 'self';
+                form-action 'self';
+            ">
         <title>Product Catalogue | JARM Supermarket</title>
 
         <link rel="stylesheet" href="../../assets/css/global.css">
@@ -28,6 +40,15 @@
                 <form id="sidebar-filters">
 
                     <h2 id="filter-heading">Refine results</h2>
+                    <p class="filter-help">
+                        Your filter choices are processed on your device.
+                        You can choose to remember them for this browser session.
+                    </p>
+
+                    <label class="filter-option remember-filter-option">
+                        <input type="checkbox" id="remember-filters">
+                        <span>Remember my filters during this session</span>
+                    </label>
 
                     <!-- Dietary preferences -->
                     <details class="filter-accordion" open>
@@ -274,6 +295,8 @@
                         Loading products...
                     </p>
 
+                    <p id="active-filters" hidden></p>
+
                     <p id="no-results" hidden>
                         No products match your filters.
                         Try removing one or more filters.
@@ -286,6 +309,6 @@
             </div>
         </main>
 
-        <div id="footer"></div>
+        <!-- <div id="footer"></div> -->
     </body>
 </html>

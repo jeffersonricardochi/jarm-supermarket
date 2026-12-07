@@ -1,15 +1,28 @@
 /* PRODUCT DETAILS PAGE */
+#main-content {
+    background-color: var(--surface);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    word-spacing: 0.08em;
+    text-align: start;
+}
 
 .product-back-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
     margin-bottom: 24px;
+    border: 2px solid var(--jarm-green);
+    border-radius: 6px;
     color: var(--jarm-green);
     font-weight: bold;
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 .product-back-link:hover {
-    text-decoration-thickness: 2px;
+    background-color: var(--jarm-light);
 }
 
 .product-back-link:focus-visible {
@@ -145,12 +158,12 @@
 
 .product-religious-list {
     margin-top: 16px;
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .product-dietary-list {
     margin: 0;
-    padding-left: 24px;
+    padding-inline-start: 24px;
 }
 
 .product-dietary-list li {
@@ -183,7 +196,7 @@
 }
 
 .product-nutrition td {
-    text-align: right;
+    text-align: end;
 }
 
 
@@ -201,3 +214,14 @@
     }
 }
 
+#main-content .demo-notice {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border-left: 3px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--jarm-light);
+    color: var(--jarm-dark);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}

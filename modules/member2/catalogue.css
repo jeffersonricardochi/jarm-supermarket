@@ -1,5 +1,15 @@
 
 /* Product catalogue grid */
+/* Readability and dyslexia-friendly design */
+#main-content {
+    background-color: var(--surface);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    word-spacing: 0.08em;
+    text-align: start;
+}
+
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
@@ -7,6 +17,7 @@
     list-style: none;
     padding: 0;
     margin: 24px 0;
+    grid-auto-rows: 1fr;
 }
 
 /* Individual product cards */
@@ -17,7 +28,7 @@
     border: 1px solid #ddd;
     border-radius: 8px;
     padding: 16px;
-    background-color: #fff;
+    background-color: var(--surface);
 }
 
 .product-card article {
@@ -35,14 +46,14 @@
 }
 
 /* Product information */
-.product-card h2 {
+.product-card h3 {
     font-size: 1.1rem;
     margin: 8px 0;
 }
 
 .product-category {
     color: #555;
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .product-price {
@@ -52,12 +63,15 @@
 }
 
 .product-stock {
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 /* Smooth transition */
-.product-card {
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+@media (prefers-reduced-motion: no-preference) {
+    .product-card {
+        transition: box-shadow 0.2s ease,
+                    border-color 0.2s ease;
+    }
 }
 
 /* Highlight product when hovered */
@@ -96,7 +110,7 @@
     padding: 16px 10px;
     border: 2px solid #d6dfda;
     border-radius: 10px;
-    background-color: #fff;
+    background-color: var(--surface);
     color: #222;
     font: inherit;
     font-weight: 600;
@@ -115,11 +129,6 @@
     background-color: #175b46;
     color: #fff;
     border-color: #175b46;
-}
-
-.category-button[aria-pressed="true"] span {
-    text-decoration: underline;
-    text-underline-offset: 4px;
 }
 
 /* Hover for mouse users */
@@ -182,14 +191,14 @@
 
 .filter-group legend {
     font-weight: 700;
-    padding-right: 5px;
+    padding-inline-end: 5px;
 }
 
 
 .filter-help {
     margin: 8px 0 12px;
     color: #444;
-    font-size: 0.9rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
@@ -232,7 +241,7 @@
     padding: 8px;
 
     font: inherit;
-    background-color: #fff;
+    background-color: var(--surface);
     color: #222;
     border: 1px solid #666;
     border-radius: 6px;
@@ -247,7 +256,7 @@
     font: inherit;
     font-weight: 600;
     color: #175b46;
-    background-color: #fff;
+    background-color: var(--surface);
 
     border: 2px solid #175b46;
     border-radius: 6px;
@@ -354,11 +363,79 @@
     text-decoration: none;
 }
 
-.product-card-link:hover h2 {
-    text-decoration: underline;
+/* Visible product navigation indicator */
+.product-card-action {
+    display: block;
+    margin-top: 12px;
+    padding: 8px;
+    border: 2px solid var(--jarm-green);
+    border-radius: 6px;
+    color: var(--jarm-green);
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.product-card-link:hover .product-card-action,
+.product-card-link:focus-visible .product-card-action {
+    background-color: var(--jarm-light);
 }
 
 .product-card-link:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 4px;
+}
+
+/* Visible keyboard focus for catalogue controls */
+.category-button:focus-visible,
+.filter-accordion summary:focus-visible,
+.filter-option input:focus-visible,
+#max-price:focus-visible,
+#clear-all-filters:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+#main-content #active-filters:not([hidden]) {
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--jarm-light);
+    color: var(--jarm-dark);
+    overflow-wrap: anywhere;
+}
+
+#active-filters[hidden] {
+    display: none;
+}
+
+/* Dietary information on product cards */
+#main-content .product-card .product-dietary-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+#main-content .product-card .product-dietary-tags > li {
+    display: inline-block;
+    list-style: none;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--jarm-light);
+    color: var(--jarm-dark);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.remember-filter-option {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--jarm-light);
 }

@@ -3,6 +3,18 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Security-Policy"
+            content="
+                default-src 'self';
+                script-src 'self';
+                style-src 'self' https://cdnjs.cloudflare.com;
+                font-src 'self' https://cdnjs.cloudflare.com;
+                img-src 'self';
+                connect-src 'self';
+                object-src 'none';
+                base-uri 'self';
+                form-action 'self';
+            ">
         <meta name="description" content="View product information, ingredients, allergens and nutrition at JARM Supermarket.">
 
         <title>Product Details | JARM Supermarket</title>
@@ -73,6 +85,10 @@
                     <section class="product-section" aria-labelledby="allergens-heading">
 
                         <h2 id="allergens-heading">Allergen information</h2>
+                        <p class="demo-notice">
+                            Always check the actual product packaging before
+                            making allergy-related purchasing decisions.
+                        </p>
 
                         <dl class="product-allergen-list">
                             <div>
@@ -175,7 +191,7 @@
 
         </main>
 
-        <div id="footer"></div>
+        <!-- <div id="footer"></div> -->
 
     </body>
 </html>

@@ -18,10 +18,25 @@ async function loadComponent(id, file) {
 
 async function initialiseLayout(selector, filePath) {
     await loadComponent(selector, filePath);
+
+    // Only update navigation inside the header
+    if (selector !== "header") return;
+
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
     document.querySelectorAll("#header nav a").forEach(link => {
-        if (link.getAttribute("href").split("/").pop() === currentPage) {
+        const linkPage = link.getAttribute("href").split("/").pop();
+
+        if (linkPage === currentPage) {
+
             link.setAttribute("aria-current", "page");
+
+            const indicator = document.createElement("span");
+            indicator.className = "nav-current";
+            indicator.textContent = "(Current page)";
+            indicator.setAttribute("aria-hidden", "true");
+
+            link.appendChild(indicator);
         }
     });
 }

@@ -207,6 +207,7 @@ h1 {
     background-color: purple;
     align-items: center;
     justify-content: center;
+    padding: 10px;
 }
 
 .footer-payment-social-container{

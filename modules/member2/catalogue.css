@@ -57,9 +57,10 @@
 }
 
 .product-price {
+    display: block;
     font-size: 1.2rem;
     font-weight: bold;
-    margin-top: auto;
+    margin: 0;
 }
 
 .product-stock {

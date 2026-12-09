@@ -330,7 +330,10 @@ function displayProducts(products) {
 
         const image = document.createElement("img");
         image.src = "../../" + product.image.replace(/^\/+/, "");
-        image.alt = product.name;
+        image.alt = "";
+        image.addEventListener("error", () => {
+            image.alt = product.name + " image unavailable";
+        });
         image.loading = "lazy";
         image.className = "product-image";
 
@@ -344,7 +347,7 @@ function displayProducts(products) {
         const size = document.createElement("p");
         size.textContent = product.size;
 
-        const price = document.createElement("p");
+        const price = document.createElement("span");
         price.className = "product-price";
         price.textContent = new Intl.NumberFormat("en-GB", {
             style: "currency",

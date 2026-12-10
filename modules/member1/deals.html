@@ -12,161 +12,165 @@
 
 <body>
     <div id="header"></div>
-    <section class="initial-text">
-      <h1>Deals ...</h1>
-      <h4>Deals information</h4>
-    </section>
-    <div class="container">
-      <aside>
-        <h2>Filters</h2>
-    
-        <section>
-            <h3>Discount Type</h3>
-            <ul>
-                <li>
-                    <label>
-                        <input type="checkbox" name="discount" value="flash-deals">
-                        50 percent off today
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" name="discount" value="bogo">
-                        2x1 Deal
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" name="discount" value="clearance">
-                        Free Shipping
-                    </label>
-                </li>
-            </ul>
-        </section>
-    
-        <section>
-            <h3>Price Range</h3>
-            <ul>
-                <li>
-                    <label>
-                        <input type="checkbox" name="price" value="under-25">
-                        Under £50
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" name="price" value="25-to-50">
-                        £50 to £100
-                    </label>
-                </li>
-                <li>
-                    <label>
-                        <input type="checkbox" name="price" value="over-50">
-                        Over £100
-                    </label>
-                </li>
-            </ul>
-        </section>
-    </aside>
-
-    <main>
-      <h3>Some description about the products to be displayed</h3>
-      <h2>Products ...</h2>
-
-      <section class="products-grid">
-        <article class="deal-card">
-          <figure>
-              <img src="product1.jpg" alt="Product 1">
-              <figcaption>50% OFF</figcaption>
-          </figure>
-          <h3>Product 1</h3>
-          <p class="old-price">£100.00</p>
-          <p class="deal-price">£50.00</p>
-          <button type="button">Add to Cart</button>
-        </article>
-
-        <article class="deal-card">
-          <figure>
-              <img src="product2.jpg" alt="Product 2">
-              <figcaption>2x1 DEAL</figcaption>
-          </figure>
-          <h3>Product 2</h3>
-          <p class="old-price">£80.00</p>
-          <p class="deal-price">£40.00</p>
-          <button type="button">Add to Cart</button>
-        </article>
-
-        <article class="deal-card">
-          <figure>
-              <img src="product1.jpg" alt="Product 1">
-              <figcaption>50% OFF</figcaption>
-          </figure>
-          <h3>Product 1</h3>
-          <p class="old-price">£100.00</p>
-          <p class="deal-price">£50.00</p>
-          <button type="button">Add to Cart</button>
-        </article>
-
-        <article class="deal-card">
-          <figure>
-              <img src="product2.jpg" alt="Product 2">
-              <figcaption>2x1 DEAL</figcaption>
-          </figure>
-          <h3>Product 2</h3>
-          <p class="old-price">£80.00</p>
-          <p class="deal-price">£40.00</p>
-          <button type="button">Add to Cart</button>
-        </article>
-
-        <article class="deal-card">
-          <figure>
-              <img src="product1.jpg" alt="Product 1">
-              <figcaption>50% OFF</figcaption>
-          </figure>
-          <h3>Product 1</h3>
-          <p class="old-price">£100.00</p>
-          <p class="deal-price">£50.00</p>
-          <button type="button">Add to Cart</button>
-        </article>
-
-        <article class="deal-card">
-          <figure>
-              <img src="product2.jpg" alt="Product 2">
-              <figcaption>2x1 DEAL</figcaption>
-          </figure>
-          <h3>Product 2</h3>
-          <p class="old-price">£80.00</p>
-          <p class="deal-price">£40.00</p>
-          <button type="button">Add to Cart</button>
-        </article>
-
-        <article class="deal-card">
-          <figure>
-              <img src="product1.jpg" alt="Product 1">
-              <figcaption>50% OFF</figcaption>
-          </figure>
-          <h3>Product 1</h3>
-          <p class="old-price">£100.00</p>
-          <p class="deal-price">£50.00</p>
-          <button type="button">Add to Cart</button>
-        </article>
-
-        <article class="deal-card">
-          <figure>
-              <img src="product2.jpg" alt="Product 2">
-              <figcaption>2x1 DEAL</figcaption>
-          </figure>
-          <h3>Product 2</h3>
-          <p class="old-price">£80.00</p>
-          <p class="deal-price">£40.00</p>
-          <button type="button">Add to Cart</button>
-        </article>
-
+    <main class="main-container">
+      <section class="initial-text">
+        <h1>Daily Deals and Offerts</h1>
+        <p>Discover our latest discounts, 2x1 promotions, and special savings.</p>
       </section>
+      <div class="deals-container">
+
+          <aside>
+            <div class="filters-header">
+              <h2>Filters</h2>
+              <button type="button" id="reset-filters-btn" class="reset-btn">Reset Filters</button>
+            </div>
+          <form id="deals-filter-form">
+            <section>
+                <h3>Discount Type</h3>
+                <ul>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="discount" value="flash-deals">
+                            50 percent off today
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="discount" value="bogo">
+                            2x1 Deal
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="discount" value="clearance">
+                            Free Shipping
+                        </label>
+                    </li>
+                </ul>
+            </section>
         
+            <section>
+                <h3>Price Range</h3>
+                <ul>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="price" value="under-25">
+                            Under £50
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="price" value="25-to-50">
+                            £50 to £100
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" name="price" value="over-50">
+                            Over £100
+                        </label>
+                    </li>
+                </ul>
+            </section>
+          </aside>
+        </form>
+
+        <section>
+          <h3>Featured Deals</h3>
+          <p>Select any item to add it directly to your shopping cart.</p>
+          <div class="products-grid">
+            <article class="deal-card">
+              <figure>
+                  <img src="/assets/images/products/bananas.jpg" alt="Product 1">
+                  <figcaption>50% OFF</figcaption>
+              </figure>
+              <h3>Product 1</h3>
+              <p class="old-price">£100.00</p>
+              <p class="deal-price">£50.00</p>
+              <button type="button">Add to Cart</button>
+            </article>
+
+            <article class="deal-card">
+              <figure>
+                  <img src="/assets/images/products/bananas.jpg" alt="Product 2">
+                  <figcaption>2x1 DEAL</figcaption>
+              </figure>
+              <h3>Product 2</h3>
+              <p class="old-price">£80.00</p>
+              <p class="deal-price">£40.00</p>
+              <button type="button">Add to Cart</button>
+            </article>
+
+            <article class="deal-card">
+              <figure>
+                  <img src="/assets/images/products/bananas.jpg" alt="Product 1">
+                  <figcaption>50% OFF</figcaption>
+              </figure>
+              <h3>Product 1</h3>
+              <p class="old-price">£100.00</p>
+              <p class="deal-price">£50.00</p>
+              <button type="button">Add to Cart</button>
+            </article>
+
+            <article class="deal-card">
+              <figure>
+                  <img src="/assets/images/products/bananas.jpg" alt="Product 2">
+                  <figcaption>2x1 DEAL</figcaption>
+              </figure>
+              <h3>Product 2</h3>
+              <p class="old-price">£80.00</p>
+              <p class="deal-price">£40.00</p>
+              <button type="button">Add to Cart</button>
+            </article>
+
+            <article class="deal-card">
+              <figure>
+                  <img src="/assets/images/products/bananas.jpg" alt="Product 1">
+                  <figcaption>50% OFF</figcaption>
+              </figure>
+              <h3>Product 1</h3>
+              <p class="old-price">£100.00</p>
+              <p class="deal-price">£50.00</p>
+              <button type="button">Add to Cart</button>
+            </article>
+
+            <article class="deal-card">
+              <figure>
+                  <img src="/assets/images/products/bananas.jpg" alt="Product 2">
+                  <figcaption>2x1 DEAL</figcaption>
+              </figure>
+              <h3>Product 2</h3>
+              <p class="old-price">£80.00</p>
+              <p class="deal-price">£40.00</p>
+              <button type="button">Add to Cart</button>
+            </article>
+
+            <article class="deal-card">
+              <figure>
+                  <img src="/assets/images/products/bananas.jpg" alt="Product 1">
+                  <figcaption>50% OFF</figcaption>
+              </figure>
+              <h3>Product 1</h3>
+              <p class="old-price">£100.00</p>
+              <p class="deal-price">£50.00</p>
+              <button type="button">Add to Cart</button>
+            </article>
+
+            <article class="deal-card">
+              <figure>
+                  <img src="/assets/images/products/bananas.jpg" alt="Product 2">
+                  <figcaption>2x1 DEAL</figcaption>
+              </figure>
+              <h3>Product 2</h3>
+              <p class="old-price">£80.00</p>
+              <p class="deal-price">£40.00</p>
+              <button type="button">Add to Cart</button>
+            </article>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
-
   <div id="footer"></div>
 
 </body>

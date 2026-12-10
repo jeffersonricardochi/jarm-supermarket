@@ -1,72 +1,75 @@
 <footer class="site-footer">
-    <div class="footer-newletter-container">
-        <div>
+    <section class="footer-newletter-container">
             <h2>Subscribe for updates</h2>
-            <h3>Be the first to discover our offers by signing up for our newsletter!</h3>
+            <p>Be the first to discover our offers by signing up for our newsletter!</p>
             <form class="letter-form">
-                <input type="text" placeholder="Name">
-                <input type="email" placeholder="Email">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
                 <button type="submit">Send</button>
               </form>
-        </div>
-    </div>
-    <div class="footer-section-container">
-        <div class="footer-section">
+    </section>
+    <nav class="footer-columns-container">
+        <div class="footer-column">
+            <h3>About Us</h3>
             <ul>
-                <li><h3>About Us</h3></li>
-                <li>Loyalty program</li>
-                <li>Warehouse locations</li>
-                <li>General information</li>
+                <li><a href="/index.html">Loyalty program</a></li>
+                <li><a href="/index.html">Warehouse locations</a></li>
+                <li><a href="/index.html">General information</a></li>
             </ul>
         </div>
-        <div class="footer-section">
+        <div class="footer-column">
+            <h3>Our Services</h3>
             <ul>
-                <li><h3>Our Services</h3></li>
-                <li>Our products</li>
-                <li>Seasonal offers </li>
-                <li>Deliveries</li>
+                <li><a href="/modules/member2/catalogue.html">Our products</a></li>
+                <li><a href="/modules/member2/catalogue.html">Seasonal offers</a> </li>
+                <li><a href="/modules/member2/catalogue.html">Deliveries</a></li>
             </ul>
         </div>
-        <div class="footer-section">
+        <div class="footer-column">
+            <h3>JARM Group</h3>
             <ul>
-                <li><h3>JARM Group</h3></li>
                 <li>Our story</li>
                 <li>JARM Sponsoring (non-profit organizations)</li>
                 <li>Work at JARM</li>
             </ul>
         </div>
-        <div class="footer-section">
+        <div class="footer-column">
+            <h3>Do you need Assistance ?</h3>
             <ul>
-                <li><h3>Do you need Assistance ?</h3></li>
                 <li>General guarantees conditions</li>
                 <li>Contact us</li>
                 <li>Data protection information</li>
             </ul>
         </div>
-    </div>
-    <div class="footer-info-container">
-        <div>
+    </nav>
+    <section class="footer-info-container">
             <video width="450" controls aria-label="Video showcasing...">
-                <source src="assets/videos/intro.mp4" type="video/mp4">
-                <track kind="captions" src="assets/videos/captions.vtt" srclang="en" label="English" default>
+                <source src="/assets/videos/fresh-products-bag.mp4" type="video/mp4">
                 Your browser does not support HTML5 video.
             </video>
-            <p>JARM is dedicated to offering a superior shopping experience centered on quality and sustainability. We take pride in providing our customers with farm-fresh ingredients every single day. By partnering with regional farmers and artisans, the majority of our selection consists of locally sourced products—ensuring peak freshness while supporting our local economy.</p>
-        </div>
-    </div>
+            <p>JARM is dedicated to offering a superior shopping experience centered on quality and sustainability. We take pride in providing our customers with farm-fresh ingredients every single day. By partnering with regional farmers and artisans, the majority of our selection consists of locally sourced products, ensuring peak freshness while supporting our local economy.</p>
+    </section>
     <div class="footer-payment-social-container">
-        <div>
-            <img src="visa.png" alt="Visa">
-            <img src="mastercard.png" alt="Mastercard">
+        <div class="payment-methods">
+            <span class="pay-badge visa">VISA</span>
+            <span class="pay-badge mc">Mastercard</span>
         </div>
-        <div>
-            <div class="redes">
-                <a href="#"><img src="facebook.png" alt="Facebook"></a>
-                <a href="#"><img src="instagram.png" alt="Instagram"></a>
-              </div>
-        </div>
-        <div>
-            <p>JARM Team 2026 - All rights reserved</p>
+
+        <p>JARM Team 2026 - All rights reserved</p>
+
+        <div class="footer-community">
+            <a href="#" aria-label="Visit JARM Supermarket on Facebook">
+                <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+                    <rect width="36" height="36" rx="8" fill="#1877F2"/>
+                    <text x="18" y="25" fill="#fff" font-family="Arial" font-weight="bold" font-size="22" text-anchor="middle">f</text>
+                </svg>
+            </a>
+            <a href="#" aria-label="Visit JARM Supermarket on Instagram">
+                <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+                    <rect width="36" height="36" rx="8" fill="#E4405F"/>
+                    <circle cx="18" cy="18" r="7" fill="none" stroke="#fff" stroke-width="2.5"/>
+                </svg>
+            </a>
         </div>
     </div>
 </footer>

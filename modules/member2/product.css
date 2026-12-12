@@ -1,0 +1,228 @@
+/* PRODUCT DETAILS PAGE */
+#main-content {
+    background-color: var(--surface);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    word-spacing: 0.08em;
+    text-align: start;
+}
+
+.product-back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    margin-bottom: 24px;
+    border: 2px solid var(--jarm-green);
+    border-radius: 6px;
+    color: var(--jarm-green);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.product-back-link:hover {
+    background-color: var(--jarm-light);
+}
+
+.product-back-link:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+/* Product overview */
+.product-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+    align-items: start;
+}
+
+/* Product image */
+.product-image-panel {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+
+.product-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+/* Product summary */
+.product-summary {
+    min-width: 0;
+}
+
+.product-category {
+    color: var(--jarm-green);
+    font-weight: bold;
+}
+
+.product-summary h1 {
+    margin-top: 8px;
+}
+
+#product-description {
+    margin: 16px 0;
+}
+
+.product-price {
+    display: block;
+    margin: 20px 0;
+    color: var(--jarm-dark);
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+
+.product-facts {
+    margin: 0;
+}
+
+.product-facts div {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-facts dt {
+    min-width: 100px;
+    font-weight: bold;
+}
+
+.product-facts dd {
+    margin: 0;
+}
+
+/* Additional product information */
+.product-info-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.product-section {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+
+.product-section h2 {
+    margin: 0 0 16px;
+    color: var(--jarm-dark);
+    font-size: 1.3rem;
+}
+
+.product-allergen-list {
+    margin: 0;
+}
+
+.product-allergen-list div + div {
+    margin-top: 16px;
+}
+
+.product-allergen-list dt {
+    font-weight: bold;
+}
+
+.product-allergen-list dd {
+    margin: 4px 0 0;
+}
+
+
+/* Religious dietary information */
+.product-religious-list {
+    margin: 0;
+}
+
+.product-religious-list div + div {
+    margin-top: 16px;
+}
+
+.product-religious-list dt {
+    font-weight: bold;
+}
+
+.product-religious-list dd {
+    margin: 4px 0 0;
+}
+
+.product-religious-list {
+    margin-top: 16px;
+    font-size: 1rem;
+}
+
+.product-dietary-list {
+    margin: 0;
+    padding-inline-start: 24px;
+}
+
+.product-dietary-list li {
+    margin-bottom: 6px;
+}
+
+.product-nutrition {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.product-nutrition caption {
+    padding-bottom: 12px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.product-nutrition th,
+.product-nutrition td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-nutrition thead {
+    background-color: var(--jarm-light);
+}
+
+.product-nutrition th {
+    text-align: left;
+}
+
+.product-nutrition td {
+    text-align: end;
+}
+
+
+/* Wider screens */
+@media (min-width: 768px) {
+    .product-overview {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .product-info-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .product-section--nutrition { grid-column: 1 / -1;
+    }
+}
+
+#main-content .demo-notice {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border-left: 3px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--jarm-light);
+    color: var(--jarm-dark);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}

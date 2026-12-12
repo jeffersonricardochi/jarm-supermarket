@@ -1,295 +1,317 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Catalogue | JARM Supermarket</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Security-Policy"
+            content="
+                default-src 'self';
+                script-src 'self';
+                style-src 'self' https://cdnjs.cloudflare.com;
+                font-src 'self' https://cdnjs.cloudflare.com;
+                img-src 'self';
+                connect-src 'self';
+                object-src 'none';
+                base-uri 'self';
+                form-action 'self';
+            ">
+        <title>Product Catalogue | JARM Supermarket</title>
 
-    <link rel="stylesheet" href="../../assets/css/global.css">
-    <link rel="stylesheet" href="catalogue.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="stylesheet" href="../../assets/css/global.css">
+        <link rel="stylesheet" href="catalogue.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <script src="../../assets/js/shared_main.js" defer></script>
-    <script src="catalogue.js" defer></script>
-</head>
-<body>
-    
-    <div id="header"></div>
+        <script src="../../assets/js/shared_main.js" defer></script>
+        <script src="catalogue.js" defer></script>
+    </head>
+    <body>
+        
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+        <a href="#results-heading" class="skip-link">Skip to products</a>
 
-    <main id="main-content" class="site-container page-content" tabindex="-1">
-        <h1>Product catalogue</h1>
+        <div id="header"></div>
 
-        <!-- Main layout: filters left, catalogue right -->
-    <div class="catalogue-layout">
+        <main id="main-content" class="site-container page-content" tabindex="-1">
+            <h1>Product catalogue</h1>
 
-        <!-- LEFT: Sidebar filters -->
-        <aside class="filter-sidebar" aria-labelledby="filter-heading">
+            <!-- Main layout: filters left, catalogue right -->
+        <div class="catalogue-layout">
 
-            <form id="sidebar-filters">
+            <!-- LEFT: Sidebar filters -->
+            <aside class="filter-sidebar" aria-labelledby="filter-heading">
 
-                <h2 id="filter-heading">Refine results</h2>
+                <form id="sidebar-filters">
 
-                <!-- Dietary preferences -->
-                <details class="filter-accordion" open>
-                    <summary>Dietary preferences</summary>
+                    <h2 id="filter-heading">Refine results</h2>
+                    <p class="filter-help">
+                        Your filter choices are processed on your device.
+                        You can choose to remember them for this browser session.
+                    </p>
 
-                    <fieldset class="filter-group">
-                        <legend>Dietary preferences</legend>
+                    <label class="filter-option remember-filter-option">
+                        <input type="checkbox" id="remember-filters">
+                        <span>Remember my filters during this session</span>
+                    </label>
 
-                        <p class="filter-help">
-                            Select one or more dietary preferences.
-                        </p>
+                    <!-- Dietary preferences -->
+                    <details class="filter-accordion" open>
+                        <summary>Dietary preferences</summary>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="dietary" value="vegan">
-                            <span>Vegan</span>
-                        </label>
+                        <fieldset class="filter-group">
+                            <legend>Dietary preferences</legend>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="dietary" value="vegetarian">
-                            <span>Vegetarian</span>
-                        </label>
+                            <p class="filter-help">
+                                Select one or more dietary preferences.
+                            </p>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="dietary" value="gluten-free">
-                            <span>Gluten-free</span>
-                        </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="dietary" value="vegan">
+                                <span>Vegan</span>
+                            </label>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="dietary" value="dairy-free">
-                            <span>Dairy-free</span>
-                        </label>
-                    </fieldset>
-                </details>
+                            <label class="filter-option">
+                                <input type="checkbox" name="dietary" value="vegetarian">
+                                <span>Vegetarian</span>
+                            </label>
 
-                <!-- Nutritional preferences -->
+                            <label class="filter-option">
+                                <input type="checkbox" name="dietary" value="gluten-free">
+                                <span>Gluten-free</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="dietary" value="dairy-free">
+                                <span>Dairy-free</span>
+                            </label>
+                        </fieldset>
+                    </details>
+
+                    <!-- Nutritional preferences -->
+                    <details class="filter-accordion">
+                        <summary>Nutritional preferences</summary>
+
+                        <fieldset class="filter-group">
+                            <legend>Nutritional preferences</legend>
+
+                            <p class="filter-help">
+                                Values per 100g of food or 100ml of drink.
+                            </p>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="nutrition" value="sugar">
+                                <span> Sugar: up to 5g/100g or 2.5g/100ml </span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="nutrition" value="salt">
+                                <span>Salt: up to 0.3g/100g or 100ml</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="nutrition" value="protein">
+                                <span>Protein: at least 10g/100g or 100ml</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="nutrition" value="fibre">
+                                <span>Fibre: at least 3g/100g or 100ml</span>
+                            </label>
+                        </fieldset>
+                    </details>
+
+                    <!-- Allergen exclusions -->
+                    <details class="filter-accordion">
+                        <summary>Exclude allergens</summary>
+
+                        <fieldset class="filter-group">
+                            <legend>Exclude allergens</legend>
+
+                            <p id="allergen-note" class="filter-help">
+                                Excludes declared and may-contain allergens.
+                            </p>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="exclude-allergen" value="gluten">
+                                <span>Gluten-containing cereals</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="exclude-allergen" value="milk">
+                                <span>Milk</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="exclude-allergen" value="egg">
+                                <span>Eggs</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="exclude-allergen" value="peanuts">
+                                <span>Peanuts</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="exclude-allergen" value="tree-nuts">
+                                <span>Tree nuts</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="exclude-allergen" value="soy">
+                                <span>Soya</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="exclude-allergen" value="sesame">
+                                <span>Sesame</span>
+                            </label>
+
+                            <label class="filter-option">
+                                <input type="checkbox" name="exclude-allergen" value="fish">
+                                <span>Fish</span>
+                            </label>
+
+                        </fieldset>
+                    </details>
+
+                    <!-- Religious dietary requirements -->
                 <details class="filter-accordion">
-                    <summary>Nutritional preferences</summary>
+                        <summary>Religious dietary requirements</summary>
 
-                    <fieldset class="filter-group">
-                        <legend>Nutritional preferences</legend>
+                        <fieldset class="filter-group">
+                            <legend>Religious dietary requirements</legend>
+                            <p class="filter-help">Filter using certification information. </p>
 
-                        <p class="filter-help">
-                            Values per 100g of food or 100ml of drink.
-                        </p>
+                            <label class="filter-option">
+                                <input type="checkbox" name="religious" value="halal">
+                                <span>Halal-certified</span>
+                            </label>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="nutrition" value="sugar">
-                            <span> Sugar: up to 5g/100g or 2.5g/100ml </span>
-                        </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="religious" value="kosher">
+                                <span>Kosher-certified</span>
+                            </label>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="nutrition" value="salt">
-                            <span>Salt: up to 0.3g/100g or 100ml</span>
-                        </label>
+                        </fieldset>
+                    </details>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="nutrition" value="protein">
-                            <span>Protein: at least 10g/100g or 100ml</span>
-                        </label>
+                    <!-- Price -->
+                    <details class="filter-accordion">
+                        <summary>Price</summary>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="nutrition" value="fibre">
-                            <span>Fibre: at least 3g/100g or 100ml</span>
-                        </label>
-                    </fieldset>
-                </details>
+                        <fieldset class="filter-group">
+                            <legend>Price</legend>
 
-                <!-- Allergen exclusions -->
-                <details class="filter-accordion">
-                    <summary>Exclude allergens</summary>
+                            <label for="max-price">
+                                Maximum product price
+                            </label>
 
-                    <fieldset class="filter-group">
-                        <legend>Exclude allergens</legend>
+                            <select id="max-price" name="max-price">
+                                <option value="">Any price</option>
+                                <option value="1">Up to £1</option>
+                                <option value="2">Up to £2</option>
+                                <option value="3">Up to £3</option>
+                                <option value="5">Up to £5</option>
+                                <option value="10">Up to £10</option>
+                            </select>
+                        </fieldset>
+                    </details>
 
-                        <p id="allergen-note" class="filter-help">
-                            Excludes declared and may-contain allergens.
-                        </p>
+                    <!-- Availability -->
+                    <details class="filter-accordion">
+                        <summary>Availability</summary>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="exclude-allergen" value="gluten">
-                            <span>Gluten-containing cereals</span>
-                        </label>
+                        <fieldset class="filter-group">
+                            <legend>Availabilty</legend>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="exclude-allergen" value="milk">
-                            <span>Milk</span>
-                        </label>
+                            <label class="filter-option">
+                                <input type="checkbox" id="in-stock-only" name="stock">
+                                <span>In stock only</span>
+                            </label>
+                        </fieldset>
+                    </details>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="exclude-allergen" value="egg">
+                    <!-- Clear all filters -->
+                    <button type="button" id="clear-all-filters">
+                        Clear all filters
+                    </button>
+
+                </form>
+            </aside>
+
+            <div class="catalogue-main">
+                <p>Browse our range of supermarket products.</p>
+
+                <!-- Quick category filtering -->
+                <section class="category-filter" aria-labelledby="category-heading">
+
+                    <h2 id="category-heading">Shop by category</h2>
+
+                    <div class="category-buttons" role="group" aria-label="Filter products by category">
+
+                        <button type="button" class="category-button" data-category="all" aria-pressed="true">
+                            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+                            <span>All products</span>
+                        </button>
+
+                        <button type="button" class="category-button" data-category="Fruit &amp; Vegetables" aria-pressed="false">
+                            <i class="fa-solid fa-apple-whole" aria-hidden="true"></i>
+                            <span>Fruit &amp; Vegetables</span>
+                        </button>
+
+                        <button type="button" class="category-button" data-category="Bakery" aria-pressed="false">
+                            <i class="fa-solid fa-bread-slice" aria-hidden="true"></i>
+                            <span>Bakery</span>
+                        </button>
+
+                        <button type="button" class="category-button" data-category="Dairy &amp; Alternatives" aria-pressed="false">
+                            <i class="fa-solid fa-cheese" aria-hidden="true"></i>
+                            <span>Dairy &amp; Alternatives</span>
+                        </button>
+
+                        <button type="button" class="category-button" data-category="Meat &amp; Fish" aria-pressed="false">
+                            <i class="fa-solid fa-fish" aria-hidden="true"></i>
+                            <span>Meat &amp; Fish</span>
+                        </button>
+
+                        <button type="button" class="category-button" data-category="Eggs" aria-pressed="false">
+                            <i class="fa-solid fa-egg" aria-hidden="true"></i>
                             <span>Eggs</span>
-                        </label>
+                        </button>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="exclude-allergen" value="peanuts">
-                            <span>Peanuts</span>
-                        </label>
+                        <button type="button" class="category-button" data-category="Pantry" aria-pressed="false">
+                            <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+                            <span>Pantry</span>
+                        </button>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="exclude-allergen" value="tree-nuts">
-                            <span>Tree nuts</span>
-                        </label>
+                        <button type="button" class="category-button" data-category="Frozen" aria-pressed="false">
+                            <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
+                            <span>Frozen</span>
+                        </button>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="exclude-allergen" value="soy">
-                            <span>Soya</span>
-                        </label>
+                    </div>
+                </section>
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="exclude-allergen" value="sesame">
-                            <span>Sesame</span>
-                        </label>
+                <section class="catalogue-results" aria-labelledby="results-heading">
 
-                        <label class="filter-option">
-                            <input type="checkbox" name="exclude-allergen" value="fish">
-                            <span>Fish</span>
-                        </label>
+                    <h2 id="results-heading" tabindex="-1">Products</h2>
+                    <p id="product-count" role="status">
+                        Loading products...
+                    </p>
 
-                    </fieldset>
-                </details>
+                    <p id="active-filters" hidden></p>
 
-                <!-- Religious dietary requirements -->
-                <details class="filter-accordion">
-                    <summary>Religious dietary requirements</summary>
+                    <p id="no-results" hidden>
+                        No products match your filters.
+                        Try removing one or more filters.
+                    </p>
 
-                    <fieldset class="filter-group">
-                        <legend>Religious dietary requirements</legend>
+                    <ul id="product-grid" class="product-grid" aria-label="Supermarket products">
+                        <!-- Products are loaded here by JavaScript -->
+                    </ul>
+                </section>
+            </div>
+        </main>
 
-                        <p class="filter-help">
-                            Certification information is not currently
-                            available for these sample products.
-                        </p>
-
-                        <label class="filter-option">
-                            <input type="checkbox" name="religious" value="halal" disabled>
-
-                            <span>Halal-certified (unavailable)</span>
-                        </label>
-
-                        <label class="filter-option">
-                            <input type="checkbox" name="religious" value="kosher" disabled>
-                            <span>Kosher-certified (unavailable)</span>
-                        </label>
-                    </fieldset>
-                </details>
-
-                <!-- Price -->
-                <details class="filter-accordion">
-                    <summary>Price</summary>
-
-                    <fieldset class="filter-group">
-                        <legend>Price</legend>
-
-                        <label for="max-price">
-                            Maximum product price
-                        </label>
-
-                        <select id="max-price" name="max-price">
-                            <option value="">Any price</option>
-                            <option value="1">Up to £1</option>
-                            <option value="2">Up to £2</option>
-                            <option value="3">Up to £3</option>
-                            <option value="5">Up to £5</option>
-                            <option value="10">Up to £10</option>
-                        </select>
-                    </fieldset>
-                </details>
-
-                <!-- Availability -->
-                <details class="filter-accordion">
-                    <summary>Availability</summary>
-
-                    <fieldset class="filter-group">
-                        <legend>Availabilty</legend>
-
-                        <label class="filter-option">
-                            <input type="checkbox" id="in-stock-only" name="stock">
-                            <span>In stock only</span>
-                        </label>
-                    </fieldset>
-                </details>
-
-                <!-- Clear all filters -->
-                <button type="button" id="clear-all-filters">
-                    Clear all filters
-                </button>
-
-            </form>
-        </aside>
-
-        <div class="catalogue-main">
-            <p>Browse our range of supermarket products.</p>
-
-            <!-- Quick category filtering -->
-            <section class="category-filter" aria-labelledby="category-heading">
-
-                <h2 id="category-heading">Shop by category</h2>
-
-                <div class="category-buttons" role="group" aria-label="Filter products by category">
-
-                    <button type="button" class="category-button" data-category="all" aria-pressed="true">
-                        <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
-                        <span>All products</span>
-                    </button>
-
-                    <button type="button" class="category-button" data-category="Fruit &amp; Vegetables" aria-pressed="false">
-                        <i class="fa-solid fa-apple-whole" aria-hidden="true"></i>
-                        <span>Fruit &amp; Vegetables</span>
-                    </button>
-
-                    <button type="button" class="category-button" data-category="Bakery" aria-pressed="false">
-                        <i class="fa-solid fa-bread-slice" aria-hidden="true"></i>
-                        <span>Bakery</span>
-                    </button>
-
-                    <button type="button" class="category-button" data-category="Dairy &amp; Alternatives" aria-pressed="false">
-                        <i class="fa-solid fa-cheese" aria-hidden="true"></i>
-                        <span>Dairy &amp; Alternatives</span>
-                    </button>
-
-                    <button type="button" class="category-button" data-category="Meat &amp; Fish" aria-pressed="false">
-                        <i class="fa-solid fa-fish" aria-hidden="true"></i>
-                        <span>Meat &amp; Fish</span>
-                    </button>
-
-                    <button type="button" class="category-button" data-category="Eggs" aria-pressed="false">
-                        <i class="fa-solid fa-egg" aria-hidden="true"></i>
-                        <span>Eggs</span>
-                    </button>
-
-                    <button type="button" class="category-button" data-category="Pantry" aria-pressed="false">
-                        <i class="fa-solid fa-box-open" aria-hidden="true"></i>
-                        <span>Pantry</span>
-                    </button>
-
-                    <button type="button" class="category-button" data-category="Frozen" aria-pressed="false">
-                        <i class="fa-solid fa-snowflake" aria-hidden="true"></i>
-                        <span>Frozen</span>
-                    </button>
-
-                </div>
-            </section>
-
-            <section class="catalogue-results" aria-labelledby="results-heading">
-
-                <h2 id="results-heading" tabindex="-1">Products</h2>
-                <p id="product-count" role="status">
-                    Loading products...
-                </p>
-
-                <p id="no-results" hidden>
-                    No products match your filters.
-                    Try removing one or more filters.
-                </p>
-
-                <ul id="product-grid" class="product-grid" aria-label="Supermarket products">
-                    <!-- Products are loaded here by JavaScript -->
-                </ul>
-            </section>
-        </div>
-    </main>
-
-    <div id="footer"></div>
-</body>
+        <!-- <div id="footer"></div> -->
+    </body>
 </html>

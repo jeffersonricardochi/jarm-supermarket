@@ -66,6 +66,12 @@
                     <button type="button" id="clear-button" class="compare-button compare-button--secondary">Clear</button>
                 </div>
             </form>
+
+            <!-- Screen reader announcements -->
+            <p id="compare-status" class="visually-hidden" role="status"></p>
+
+            <!-- The comparison table is added here by compare.js -->
+            <section id="compare-result" class="compare-result" aria-labelledby="result-heading" hidden></section>
         </main>
 
         <!-- <div id="footer"></div> -->

@@ -23,3 +23,47 @@
     white-space: nowrap;
     border: 0;
 }
+
+/* PRODUCT CHOICE FORM */
+
+.compare-panel {
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid #d6dfda;
+    border-radius: 10px;
+    background-color: #f8faf9;
+}
+
+.compare-selects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+@media (min-width: 700px) {
+    .compare-selects {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+}
+
+.form-group select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 8px;
+    font: inherit;
+    background-color: var(--surface);
+    color: #222;
+    border: 1px solid #666;
+    border-radius: 6px;
+}
+
+.form-group select[aria-invalid="true"] {
+    border: 3px solid #b3261e;
+}

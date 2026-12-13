@@ -67,3 +67,47 @@
 .form-group select[aria-invalid="true"] {
     border: 3px solid #b3261e;
 }
+
+.compare-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Buttons match the catalogue "Clear all filters" button */
+.compare-button {
+    min-height: 44px;
+    padding: 10px 20px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--jarm-green);
+    border: 2px solid var(--jarm-green);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.compare-button--secondary {
+    color: var(--jarm-green);
+    background-color: var(--surface);
+}
+
+@media (hover: hover) {
+    .compare-button:hover {
+        background-color: var(--jarm-dark);
+        border-color: var(--jarm-dark);
+    }
+
+    .compare-button--secondary:hover {
+        color: var(--jarm-green);
+        background-color: var(--jarm-light);
+        border-color: var(--jarm-green);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .compare-button {
+        transition: background-color 0.2s;
+    }
+}

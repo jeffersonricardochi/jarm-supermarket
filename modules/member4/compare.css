@@ -259,3 +259,95 @@
     background-color: #b3261e;
     color: #fff;
 }
+
+/* POPULAR COMPARISONS */
+
+.compare-ideas {
+    margin-top: 32px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.compare-ideas h2 {
+    margin: 0 0 12px;
+    color: var(--jarm-dark);
+    font-size: 1.3rem;
+}
+
+.compare-ideas li {
+    margin-bottom: 6px;
+}
+
+#main-content a {
+    color: var(--jarm-green);
+}
+
+/* FOOD LABELS GUIDE */
+
+.guide-contents {
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid #d6dfda;
+    border-radius: 10px;
+    background-color: #f8faf9;
+}
+
+.guide-contents h2 {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+}
+
+.guide-section {
+    margin-bottom: 24px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--jarm-green);
+    border-radius: 8px;
+}
+
+.guide-section h2 {
+    margin: 0 0 12px;
+    color: var(--jarm-dark);
+    font-size: 1.3rem;
+}
+
+#main-content .guide-section p {
+    margin: 0 0 12px;
+}
+
+.guide-section ul {
+    padding-inline-start: 24px;
+}
+
+.guide-section li {
+    margin-bottom: 8px;
+}
+
+.guide-section dt {
+    font-weight: 700;
+}
+
+.guide-section dd {
+    margin: 0 0 12px;
+}
+
+.guide-section .table-wrap {
+    margin-bottom: 16px;
+}
+
+.guide-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--jarm-green);
+    border-radius: 6px;
+    color: var(--jarm-green);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.guide-button:hover {
+    background-color: var(--jarm-light);
+}

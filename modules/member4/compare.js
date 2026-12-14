@@ -1,0 +1,30 @@
+/* PRODUCT COMPARATOR - Member 4 (Task 4b) */
+
+const compareForm = document.getElementById("compare-form");
+const selectA = document.getElementById("product-a");
+const selectB = document.getElementById("product-b");
+const swapButton = document.getElementById("swap-button");
+const clearButton = document.getElementById("clear-button");
+const resultArea = document.getElementById("compare-result");
+const errorSummary = document.getElementById("error-summary");
+const errorList = document.getElementById("error-list");
+const statusMessage = document.getElementById("compare-status");
+
+let allProducts = [];
+let ethicalInfo = {};
+
+// UK front-of-pack traffic light limits (per 100g of food or 100ml of drink)
+const trafficLimits = {
+    food: {
+        fatG: { low: 3, high: 17.5 },
+        saturatesG: { low: 1.5, high: 5 },
+        sugarsG: { low: 5, high: 22.5 },
+        saltG: { low: 0.3, high: 1.5 }
+    },
+    drink: {
+        fatG: { low: 1.5, high: 8.75 },
+        saturatesG: { low: 0.75, high: 2.5 },
+        sugarsG: { low: 2.5, high: 11.25 },
+        saltG: { low: 0.3, high: 0.75 }
+    }
+};

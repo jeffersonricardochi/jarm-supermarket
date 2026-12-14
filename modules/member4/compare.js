@@ -28,3 +28,30 @@ const trafficLimits = {
         saltG: { low: 0.3, high: 0.75 }
     }
 };
+
+// Tell screen reader users what has changed
+function announce(message) {
+    statusMessage.textContent = "";
+    setTimeout(() => {
+        statusMessage.textContent = message;
+    }, 100);
+}
+
+// Make JSON values easier to read, e.g. "gluten-free" becomes "Gluten free"
+function formatLabel(value) {
+    const label = value.replaceAll("-", " ");
+    return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+// Show a price in pounds, e.g. 1.5 becomes £1.50
+function formatPrice(price) {
+    return new Intl.NumberFormat("en-GB", {
+        style: "currency",
+        currency: "GBP"
+    }).format(price);
+}
+
+// Find one product using its ID, e.g. "P001"
+function findProduct(id) {
+    return allProducts.find(product => product.id === id);
+}

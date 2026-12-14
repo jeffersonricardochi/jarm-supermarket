@@ -223,3 +223,39 @@
     object-fit: contain;
     margin-bottom: 8px;
 }
+
+.better-badge {
+    display: inline-block;
+    padding: 0 6px;
+    border: 1px solid var(--jarm-green);
+    border-radius: 4px;
+    background-color: var(--jarm-light);
+    color: var(--jarm-green);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+/* Traffic lights: the word Low, Medium or High is always shown with the colour */
+.traffic-light {
+    display: inline-block;
+    padding: 0 8px;
+    border: 2px solid #202a24;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.traffic-light--low {
+    background-color: #07552f;
+    color: #fff;
+}
+
+.traffic-light--medium {
+    background-color: #ffbf47;
+    color: #202a24;
+}
+
+.traffic-light--high {
+    background-color: #b3261e;
+    color: #fff;
+}

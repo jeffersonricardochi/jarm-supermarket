@@ -55,3 +55,44 @@ function formatPrice(price) {
 function findProduct(id) {
     return allProducts.find(product => product.id === id);
 }
+
+// Work out if a nutrient is Low, Medium or High
+function getTrafficLight(product, nutrient) {
+    const type = product.nutritionPer === "100ml" ? "drink" : "food";
+    const limits = trafficLimits[type][nutrient];
+    const amount = product.nutrition[nutrient];
+
+    if (amount <= limits.low) {
+        return "Low";
+    } else if (amount > limits.high) {
+        return "High";
+    }
+    return "Medium";
+}
+
+// Fill a dropdown with every product, grouped by category
+function fillDropdown(select) {
+    const categories = [];
+
+    allProducts.forEach(product => {
+        if (!categories.includes(product.category)) {
+            categories.push(product.category);
+        }
+    });
+
+    categories.forEach(category => {
+        const group = document.createElement("optgroup");
+        group.label = category;
+
+        allProducts
+            .filter(product => product.category === category)
+            .forEach(product => {
+                const option = document.createElement("option");
+                option.value = product.id;
+                option.textContent = product.name + " (" + formatPrice(product.price) + ")";
+                group.appendChild(option);
+            });
+
+        select.appendChild(group);
+    });
+}

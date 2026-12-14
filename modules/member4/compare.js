@@ -96,3 +96,47 @@ function fillDropdown(select) {
         select.appendChild(group);
     });
 }
+
+// Create a table cell that holds plain text
+function textCell(text) {
+    const cell = document.createElement("td");
+    cell.textContent = text;
+    return cell;
+}
+
+// Add a "Better choice" badge to a cell
+function addBetterBadge(cell) {
+    const badge = document.createElement("strong");
+    badge.className = "better-badge";
+    badge.textContent = "Better choice";
+    cell.append(" ", badge);
+}
+
+// Add one table row. Values can be text or ready-made cells.
+function addRow(tbody, heading, valueA, valueB) {
+    const row = document.createElement("tr");
+    const header = document.createElement("th");
+    header.scope = "row";
+    header.textContent = heading;
+
+    const cellA = valueA instanceof HTMLElement ? valueA : textCell(valueA);
+    const cellB = valueB instanceof HTMLElement ? valueB : textCell(valueB);
+
+    row.append(header, cellA, cellB);
+    tbody.appendChild(row);
+    return row;
+}
+
+// Add a number row and mark the better value.
+// lowerIsBetter is true for price, energy, fat, sugars and salt.
+function addNumberRow(tbody, heading, numberA, numberB, textA, textB, lowerIsBetter) {
+    const cellA = textCell(textA);
+    const cellB = textCell(textB);
+
+    if (numberA !== numberB) {
+        const aWins = lowerIsBetter ? numberA < numberB : numberA > numberB;
+        addBetterBadge(aWins ? cellA : cellB);
+    }
+
+    addRow(tbody, heading, cellA, cellB);
+}

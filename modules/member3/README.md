@@ -1,0 +1,38 @@
+# Member 3 shopping cart
+
+Serve the repository root over HTTP and open `/modules/member3/cart.html`. The page currently includes its own product selector so the cart can be used independently of catalogue integration. This prototype does not place orders, take payment, calculate delivery charges or reserve stock.
+
+## Implemented
+
+- Add/repeated add, explicit quantity update, remove and clear with stock validation and a cap of 99 per product.
+- Integer-pence line totals and subtotal, formatted in GBP using current catalogue prices.
+- Versioned browser storage, validation on restore, corrupt-data recovery and an in-memory fallback if storage is denied.
+- Status/error feedback, product-specific labels, focus recovery and layouts checked at 320/768/1280px with enlarged root text.
+
+## Proposed shared integration interface
+
+Load `cart-state.js` before a consuming script. `JarmCart.createCart(products, storage)` accepts the shared catalogue and an optional Storage-compatible object. Access `window.localStorage` inside a try/catch; pass null if denied.
+
+State operations: `add(productId, quantity)`, `update(productId, quantity)`, `remove(productId)`, `clear()`, `lines()`, `total()` (pence), `notices()` and `isPersistent()`. Invalid add/update throws a descriptive Error. `JarmCart.KEY` is `jarmCart:v1`; payload contains only version, IDs and integer quantities. `reload()` reads external changes; the cart UI listens for the browser storage event. Use one instance per page and reload before acting on an external change.
+
+This is an implemented candidate contract, pending agreement with Angel/Muhammad. No Member 2/4 files were edited. Saved prices are never trusted; missing/invalid price, unknown stock status or unavailable products cannot be added. Missing stock quantity uses the documented cap of 99. Restoring invalid/stale entries drops them and reports a notice; valid entries remain.
+
+Browser storage is shared across tabs but is not a transaction system. Simultaneous edits can still overwrite each other. A production checkout needs server-side pricing, availability, persistence and concurrency controls.
+
+## Verification
+
+Run the dependency-free state tests from the repository root:
+
+```sh
+node --test modules/member3/tests/cart-state.test.cjs
+```
+
+Browser tests need Playwright and Chromium in the environment:
+
+```sh
+node modules/member3/tests/cart.browser.cjs
+```
+
+If provided by a separate runtime, set NODE_PATH to its node_modules. Optional PLAYWRIGHT_EXECUTABLE_PATH selects a Chrome executable; CART_SCREENSHOT writes a main-content screenshot. Tests serve local repository files using Playwright request routing and fixtures, rather than a deployed server.
+
+Verification on 14 December 2026: five state tests and browser suite passed in Chrome 159.0.8154.59. Screenshot: `evidence/cart-milestone-mobile.png`. Keyboard tests cover remove/clear activation and focus recovery. Root font enlargement is a proxy, not actual browser zoom. WAVE, screen-reader announcements, real browser zoom, shared footer defects and catalogue integration remain outstanding; no whole-page conformance claim is made.

@@ -68,5 +68,5 @@ Report target: 2,400–2,500 words with Harvard references, personal contributio
 ## Status
 
 - Role review completed; working focus changed to Member 3 by Rachel's instruction.
-- Comparator preserved; cart plan created. Cart implementation has not started.
-- Pending: team acknowledgement of allocation, cart API agreement, implementation, testing/report and upstream access for `reychelle-li`.
+- Comparator preserved. Working cart milestone implemented on 14 December: add/update/remove, accurate totals, persistence/fallback and responsive keyboard checks. See DEVELOPMENT_LOG.md and README.md.
+- Pending: team acknowledgement of allocation, shared cart API agreement, catalogue integration, WAVE/screen-reader/actual zoom checks, report update and upstream permission verification for `reychelle-li`.

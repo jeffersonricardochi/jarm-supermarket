@@ -351,3 +351,21 @@
 .guide-button:hover {
     background-color: var(--jarm-light);
 }
+
+/* Visible keyboard focus for every control on these pages */
+.compare-button:focus-visible,
+.form-group select:focus-visible,
+.table-wrap:focus-visible,
+.error-summary:focus,
+#main-content a:focus-visible,
+#result-heading:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+
+/* Guide tables have four equal columns */
+.guide-table thead th,
+.guide-table thead th:first-child,
+.guide-table th[scope="row"] {
+    width: auto;
+}

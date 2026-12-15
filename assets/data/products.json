@@ -33,7 +33,9 @@
       "fibreG": 2.4,
       "proteinG": 0.3,
       "saltG": 0.0
-    }
+    },
+    "dealType": "50-off",
+    "dealLabel": "50% OFF"
   },
   {
     "id": "P002",
@@ -105,7 +107,9 @@
       "fibreG": 2.6,
       "proteinG": 2.8,
       "saltG": 0.08
-    }
+    },
+    "dealType": "50-off",
+    "dealLabel": "50% OFF"
   },
   {
     "id": "P004",
@@ -213,7 +217,9 @@
       "fibreG": 2.8,
       "proteinG": 0.9,
       "saltG": 0.17
-    }
+    },
+    "dealType": "50-off",
+    "dealLabel": "50% OFF"
   },
   {
     "id": "P007",
@@ -331,7 +337,9 @@
       "fibreG": 0.8,
       "proteinG": 1.0,
       "saltG": 0.1
-    }
+    },
+    "dealType": "2x1",
+    "dealLabel": "2x1 DEAL"
   },
   {
     "id": "P010",
@@ -473,7 +481,9 @@
       "fibreG": 0,
       "proteinG": 23.0,
       "saltG": 0.12
-    }
+    },
+    "dealType": "2x1",
+    "dealLabel": "2x1 DEAL"
   },
   {
     "id": "P014",
@@ -509,7 +519,9 @@
       "fibreG": 0,
       "proteinG": 20,
       "saltG": 0.15
-    }
+    },
+    "dealType": "2x1",
+    "dealLabel": "2x1 DEAL"
   },
   {
     "id": "P015",
@@ -586,7 +598,9 @@
       "fibreG": 8.0,
       "proteinG": 13.0,
       "saltG": 0.02
-    }
+    },
+    "dealType": "free-shipping",
+    "dealLabel": "Free Shipping"
   },
   {
     "id": "P017",
@@ -661,7 +675,9 @@
       "fibreG": 8.0,
       "proteinG": 25.0,
       "saltG": 0.55
-    }
+    },
+    "dealType": "free-shipping",
+    "dealLabel": "Free Shipping"
   },
   {
     "id": "P019",

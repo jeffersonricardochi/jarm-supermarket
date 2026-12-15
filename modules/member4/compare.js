@@ -265,9 +265,29 @@ function showComparison(productA, productB) {
         nutritionA.fibreG + " g", nutritionB.fibreG + " g", false);
     addNumberRow(tbody, "Protein", nutritionA.proteinG, nutritionB.proteinG,
         nutritionA.proteinG + " g", nutritionB.proteinG + " g", false);
-
-    table.append(caption, thead, tbody);
-    tableWrap.appendChild(table);
-    resultArea.append(heading, basisNote, tableWrap);
-    resultArea.hidden = false;
+    addRow(tbody, "Suitable for",
+        productA.dietary.map(formatLabel).join(", ") || "No dietary labels",
+        productB.dietary.map(formatLabel).join(", ") || "No dietary labels");
+    addRow(tbody, "Allergens", allergenText(productA.allergens), allergenText(productB.allergens));
+    addRow(tbody, "May contain", allergenText(productA.mayContain), allergenText(productB.mayContain));
+    addRow(tbody, "Halal",
+certificationText(productA.religiousCertifications.halal),
+certificationText(productB.religiousCertifications.halal));
+addRow(tbody, "Kosher",
+certificationText(productA.religiousCertifications.kosher),
+certificationText(productB.religiousCertifications.kosher));
+addRow(tbody, "Ethical impact",
+ethicalInfo[productA.id] || "No information",
+ethicalInfo[productB.id] || "No information");
+table.append(caption, thead, tbody);
+tableWrap.appendChild(table);
+const hint = document.createElement("p");
+hint.className = "compare-note";
+hint.textContent = "\"Better choice\" marks the lower price, energy, fat, saturates, sugars and salt, " +
+"and the higher fibre and protein. Always check the product packaging for allergens.";
+resultArea.append(heading, basisNote, tableWrap, hint);
+resultArea.hidden = false;
+// Update the address bar so the comparison can be bookmarked or shared
+history.replaceState(null, "", "compare.html?a=" + encodeURIComponent(productA.id) +
+"&b=" + encodeURIComponent(productB.id));
 }

@@ -1,92 +1,136 @@
+/* Band 1: Welcome Banner */
 .welcome-banner {
-    background-color: rgb(237, 245, 237);
-    color: black;
-    padding-top: 15px;
-    padding-bottom: 15px;
+    background-color: var(--jarm-light);
+    color: var(--text);
+    padding-block: 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
 }
 
 .welcome-separation {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 50px;
+    gap: 2rem;
     flex-wrap: wrap;
 }
 
-.cards-carrusel {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-    scroll-behavior: smooth;
-  }
-  
-.cards-scroll .product-card {
-    flex: 0 0 auto;
-    width: 220px;
+.welcome-text h1 {
+    color: var(--jarm-dark);
+    margin: 0 0 0.4rem;
+}
+
+.welcome-text p {
+    color: var(--text);
+    margin: 0;
 }
 
 .banner-options {
     display: flex;
     align-items: stretch;
-    gap: 12px;
+    gap: 0.75rem;
     flex-wrap: wrap;
 }
 
-.banner-options .option-card img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    display: block;
-  }
-
 .option-card {
     position: relative;
-    background-color: white;
-    color: black;
+    background-color: var(--surface);
+    color: var(--jarm-dark);
     text-decoration: none;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
     display: flex;
-    width: 168px;
+    width: 10.5rem;
+    min-height: 2.75rem;
+    padding-bottom: 0.5rem;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 8px;
+    font-weight: 700;
+    gap: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.banner-options .option-card img {
+    width: 100%;
+    height: 9rem;
+    object-fit: cover;
+    display: block;
 }
 
 .option-card:hover,
-.option-card:focus {
+.option-card:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border-color: var(--jarm-green);
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
 }
 
+/* Band 2: Main Advertising Banner */
 .main-banner {
     width: 100%;
-    height: auto;
     overflow: hidden;
-    padding-top: 15px;
+    padding-top: 1.25rem;
 }
 
 .main-banner img {
     width: 100%;
-    height: 570px;
+    max-height: 32rem;
     object-fit: cover;
     object-position: center;
+    border-radius: 0.75rem;
     display: block;
 }
 
+/* Band 3: Products of the Day */
 .daily-products {
-    background-color: rgb(7, 85, 47);
-    color: black;
-    padding-bottom: 15px;
+    background-color: var(--jarm-green);
+    color: var(--surface);
+    padding-block: 1.75rem;
+    margin-top: 1.5rem;
+    border-radius: 0.75rem;
+}
+
+.daily-products h2 {
+    color: var(--surface);
+    margin: 0 0 0.25rem;
+}
+
+.daily-products > .site-container > p {
+    margin: 0 0 1.25rem;
+    color: var(--jarm-light);
+}
+
+.cards-carousel {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.cards-track {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    overflow-x: auto;
+    padding-block: 0.5rem;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.cards-track::-webkit-scrollbar {
+    display: none;
 }
 
 .product-card {
     position: relative;
-    width: 200px;
-    height: 200px;
-    border-radius: 10px;
+    flex: 0 0 auto;
+    width: 13.75rem;
+    height: 13.75rem;
+    border-radius: 0.625rem;
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -103,9 +147,9 @@
 .product-card-cover {
     position: absolute;
     inset: 0;
-    background-color:#175b46;
-    color: #ffffff;
-    padding: 16px;
+    background-color: var(--jarm-dark);
+    color: var(--surface);
+    padding: 1rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -115,263 +159,248 @@
 }
 
 .product-card:hover,
-.product-card:focus {
+.product-card:focus-visible {
     transform: translateY(-6px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    outline: 3px solid var(--focus);
 }
 
-.product-card:hover .product-card-cover ,
-.product-card:focus .product-card-cover  {
+.product-card:hover .product-card-cover,
+.product-card:focus-visible .product-card-cover {
     opacity: 1;
 }
 
-.social-assistance-banner{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    margin: 20px 0;
+/* Carousel arrows */
+.arrow-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    background-color: var(--jarm-dark);
+    color: var(--surface);
+    border: 2px solid var(--surface);
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
 }
-  
+
+.arrow-button:hover,
+.arrow-button:focus-visible {
+    background-color: var(--jarm-green);
+    outline: 3px solid var(--focus);
+}
+
+.arrow-button.prev { left: 0.5rem; }
+.arrow-button.next { right: 0.5rem; }
+
+/* Band 4: Social Assistance & Zero Waste */
+.social-assistance-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.5rem;
+    margin-block: 1.75rem;
+}
+
 .social-assistance-banner-card {
-    position: relative;
-    border-radius: 10px;
+    border-radius: 0.625rem;
     overflow: hidden;
-    background-color: rgb(237, 245, 237);
-    border: 1px solid black;
+    background-color: var(--jarm-light);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
 }
 
 .social-assistance-banner-card img {
     width: 100%;
-    height: 300px;
+    height: 16rem;
     object-fit: cover;
     display: block;
 }
 
 .social-assistance-banner-content {
-    padding-left: 30px;
-    padding-bottom: 10px;
+    padding: 1.25rem;
+}
+
+.social-assistance-banner-content h2 {
+    color: var(--jarm-dark);
+    margin: 0 0 0.5rem;
 }
 
 .social-assistance-banner-content button,
-.simple-popup button {
-    margin-top: 10px;
-    padding: 8px 16px;
-    background-color: #222;
-    color: #fff;
+.simple-popup button,
+.close-modal-btn {
+    margin-top: 0.75rem;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0.6rem 1.25rem;
+    background-color: var(--jarm-green);
+    color: var(--surface);
     border: none;
-    border-radius: 6px;
+    border-radius: 0.5rem;
     cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
 }
 
-.simple-popup {
-    border: none;
-    border-radius: 10px;
-    padding: 24px;
-    max-width: 400px;
-    width: 90%;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+.social-assistance-banner-content button:hover,
+.simple-popup button:hover,
+.close-modal-btn:hover {
+    background-color: var(--jarm-dark);
 }
 
-.simple-popup::backdrop {
-    background: rgba(0, 0, 0, 0.5);
-}
-
+/* Band 5: Inclusion Banner (Quiet Hours) */
 .inclusion-banner {
+    position: relative;
     width: 100%;
-    height: auto;
     overflow: hidden;
-    padding-top: 15px;
-    padding-bottom: 15px;
+    margin-block: 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
 }
 
 .inclusion-banner img {
     width: 100%;
-    height: 150px;
+    height: 10rem;
     object-fit: cover;
-    object-position: center;
     display: block;
 }
 
-.cards-carousel {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-  }
-  
-  .cards-track {
-    display: flex;
-    gap: 16px;
-    width: 100%;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  
-  .cards-track::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .cards-track .product-card {
-    flex: 0 0 auto;
-    width: 220px;
-  }
-  
-  .arrow-button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 20;
-    background-color: rgba(0, 0, 0, 0.75);
-    color: #ffffff;
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 18px;
-  }
-  
-  .arrow-button:hover {
-    background-color: #000000;
-  }
-  
-  .arrow-button.prev {
-    left: 10px;
-  }
-  
-  .arrow-button.next {
-    right: 10px;
-  }
+.inclusion-tooltip {
+    background-color: var(--jarm-light);
+    color: var(--jarm-dark);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+}
 
-  .recipes-section {
-    padding: 24px 0;
-    font-family: sans-serif;
-  }
-  
-  .recipes-header {
+/* Band 6: Recipes Section */
+.recipes-section {
+    padding-block: 1.5rem;
+}
+
+.recipes-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
-  }
-  
-  .recipes-header h2 {
-    font-size: 1.25rem;
-    color: #1a2b49;
+    margin-bottom: 1rem;
+}
+
+.recipes-header h2 {
+    font-size: 1.5rem;
+    color: var(--jarm-dark);
     margin: 0;
-  }
-  
-  .all-recipes-link {
+}
+
+.all-recipes-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     text-decoration: none;
-    color: #1a2b49;
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-  
-  .recipes-grid {
+    color: var(--jarm-green);
+    font-weight: 700;
+}
+
+.all-recipes-link:hover {
+    text-decoration: underline;
+}
+
+.recipes-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-  }
-  
-  .recipe-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.recipe-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     display: flex;
     flex-direction: column;
-  }
-  
-  .recipe-card:hover,
-  .recipe-card:focus {
+}
+
+.recipe-card:hover,
+.recipe-card:focus-visible {
     transform: translateY(-4px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-  }
-  
-  .recipe-card img {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    border-color: var(--jarm-green);
+    outline: 3px solid var(--focus);
+}
+
+.recipe-card img {
     width: 100%;
-    height: 150px;
+    height: 9.5rem;
     object-fit: cover;
     display: block;
-  }
-  
-  .recipe-card-body {
-    padding: 14px;
+}
+
+.recipe-card-body {
+    padding: 0.9rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     flex-grow: 1;
-  }
-  
-  .recipe-card-body h3 {
+}
+
+.recipe-card-body h3 {
     font-size: 1rem;
-    color: #1a2b49;
-    margin: 0 0 12px 0;
+    color: var(--jarm-dark);
+    margin: 0 0 0.75rem;
     line-height: 1.3;
-  }
-  
-  .recipe-tags {
+}
+
+.recipe-tags {
     display: flex;
-    gap: 8px;
+    gap: 0.5rem;
     flex-wrap: wrap;
-  }
-  
-  .badge {
-    background-color: #eef3f8;
-    color: #1a2b49;
+}
+
+.badge {
+    background-color: var(--jarm-light);
+    color: var(--jarm-green);
+    border: 1px solid var(--border);
     font-size: 0.8rem;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 6px;
-  }
-  
-  .recipe-modal {
-    border: none;
-    border-radius: 12px;
-    padding: 24px;
-    max-width: 480px;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.375rem;
+}
+
+/* Dialogs */
+.simple-popup,
+.recipe-modal {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    max-width: 30rem;
     width: 90%;
-    color: #1a2b49;
+    background-color: var(--surface);
+    color: var(--text);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-  }
-  
-  .recipe-modal::backdrop {
+}
+
+.simple-popup::backdrop,
+.recipe-modal::backdrop {
     background: rgba(0, 0, 0, 0.5);
-  }
-  
-  .recipe-modal h3 {
+}
+
+.simple-popup h3,
+.recipe-modal h3 {
     margin-top: 0;
-    border-bottom: 1px solid #e5e7eb;
-    padding-bottom: 10px;
-  }
-  
-  .recipe-modal h4 {
-    margin: 16px 0 8px 0;
-  }
-  
-  .recipe-modal ul,
-  .recipe-modal ol {
-    padding-left: 20px;
-    line-height: 1.5;
+    color: var(--jarm-dark);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.6rem;
+}
+
+.recipe-modal h4 {
+    margin: 1rem 0 0.5rem;
+    color: var(--jarm-green);
+}
+
+.recipe-modal ul,
+.recipe-modal ol {
+    padding-left: 1.25rem;
+    line-height: 1.6;
     margin: 0;
-  }
-  
-  .close-modal-btn {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background-color: #1a2b49;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-  }
-  
-  .close-modal-btn:hover {
-    background-color: #0f1b30;
-  }
+}

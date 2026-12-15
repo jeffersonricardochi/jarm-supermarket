@@ -1,7 +1,7 @@
 # Rachel — Member 3 shopping cart plan
 
 **Working role:** Member 3, Shopping Cart. Rachel has agreed to switch focus after reviewing existing team work; explicit named team allocation is not documented in GitHub issue #16.
-**Current branch:** `feature/cart-accessibility`, based on Rachel’s merged PR #3 at `0b1d929`. Initial cart branch: `feature/cart-page`, originally based on upstream `main` at `34bc628`.
+**Current branch:** `feature/cart-report-evidence`, based on Rachel’s merged PR #4 at `6b6bbf3`. Initial cart branch: `feature/cart-page`, originally based on upstream `main` at `34bc628`.
 **Working days:** 12–16 December 2026. **Buffer:** 17 December.
 **Submission deadline:** before 15:00 GMT / 16:00 Lagos, Friday 18 December 2026.
 
@@ -70,6 +70,7 @@ Report target: 2,400–2,500 words with Harvard references, personal contributio
 - Role review completed; working focus changed to Member 3 by Rachel's instruction.
 - Comparator preserved. Working cart milestone implemented on 14 December: add/update/remove, accurate totals, persistence/fallback and responsive keyboard checks. See DEVELOPMENT_LOG.md and README.md.
 - Browsing integration implemented on 15 December and tested on the fork: catalogue/product links hand one product to the cart, including with storage blocked. Pending teammate review.
-- PR #3 merged on Rachel's fork. Accessibility milestone on 15 December: six scoped axe scans, whole-page findings, keyboard/error assertions and live storage-loss warning fix. See ACCESSIBILITY_EVALUATION.md for evidence and limits.
-- Pending: team acknowledgement of allocation, Angel’s integration review, shared-layout fixes, WAVE/screen-reader/actual zoom checks and report update. Team push access is still pending; continue via Rachel's fork without retrying team pushes.
+- PR #3 merged on Rachel's fork. Accessibility milestone on 15 December: five scoped axe scans, one whole-page scan, keyboard/error assertions and live storage-loss warning fix. See ACCESSIBILITY_EVALUATION.md for evidence and limits.
+- PR #4 merged. Added a passing real local HTTP journey and revised the Word report with actual results, screenshots and references; submission checklist identifies remaining work. Corrected the scan count: five cart states plus one whole-page scan, not six cart states.
+- Pending: team acknowledgement of allocation, Angel’s integration review, shared-layout fixes, WAVE/screen-reader/actual zoom checks, final deployment and report review. Team push access is still pending; continue via Rachel's fork without retrying team pushes.
 - Before a team PR, review the full diff: Rachel's fork main also contains the earlier comparator, so a direct fork-main PR would include more than the cart. Prepare a cart-only integration branch from current upstream if the team wants that scope.

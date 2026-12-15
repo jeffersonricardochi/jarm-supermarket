@@ -12,7 +12,7 @@ axe tags: `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `best-pract
 
 | Check | Observed result | Interpretation |
 | --- | --- | --- |
-| axe: empty, missing-product error, populated, invalid-quantity error and failed-storage-write states | Zero violation rules and zero incomplete rules in each main-content scan | No issues detected by the selected rules in these six states; screen-reader and manual visual evaluation remain necessary. |
+| axe: empty, missing-product error, populated, invalid-quantity error and failed-storage-write states | Zero violation rules and zero incomplete rules in each main-content scan | No issues detected by the selected rules in these five states; screen-reader and manual visual evaluation remain necessary. |
 | Keyboard skip link | First Tab reaches the link; Enter focuses main content | Supports bypassing shared navigation, related to WCAG 2.4.1. |
 | Invalid add/update | The relevant field receives focus and `aria-invalid`; an associated inline message identifies the problem | Missing-product and fractional-quantity errors are tested, related to WCAG 3.3.1/3.3.2. |
 | Loss of storage during use | Before the fix: items retained and visible warning present, but live status reported only add success. Regression failed. After the fix: all three assertions pass | The existing `role=status` now includes the persistence warning on transition to memory-only operation. It does not move focus. This addresses the feedback gap related to WCAG 4.1.3; actual speech output is still untested. |
@@ -43,8 +43,12 @@ These checks are **pending**, with no result or completion claimed. Record actua
 - **VoiceOver or NVDA:** navigate headings and product controls; add, update, submit an invalid quantity, remove and clear. Confirm concise announcements, useful error descriptions and predictable focus. Include unavailable storage and external-tab updates.
 - **Real browser zoom:** test at 200% and 400%, including the shared header/footer, cart controls, focused elements and navigation. Record viewport/zoom separately from root font resizing.
 - **Visual keyboard review:** check visible focus and logical Tab/Shift+Tab order throughout the page; inspect long product names and text spacing. Browser focus assertions cover selected interactions, not the entire journey.
-- **Live HTTP/deployment:** repeat the browsing-to-cart journey with the final merged team site and its actual serving paths/CSP. Request routing does not verify deployment configuration.
+- **Final deployment:** repeat the browsing-to-cart journey with the final merged team site and its actual serving paths/CSP. A subsequent real local HTTP test passed (see below), but public deployment configuration is still untested.
 - **Report:** use these actual findings and the failed-then-passed storage regression; identify shared defects and pending manual work clearly.
+
+### Subsequent HTTP check
+
+On 15 December, tests/cart.http.cjs passed against a temporary real HTTP server with actual file requests. It checked both browsing entry points, shared header/footer loading, £3.14 subtotal, reload protection, observed HTTP failures, page errors and cart CSP violations. Results and a main-content image are in evidence/cart-http-2026-12-15.json and evidence/cart-http-journey.png. This closes the local HTTP gap; WAVE, assistive technology, actual zoom and final deployment checks remain pending.
 
 ## Reproduce
 

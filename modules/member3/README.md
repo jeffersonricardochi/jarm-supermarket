@@ -51,4 +51,10 @@ Tests now cover keyboard catalogue-to-cart navigation, product-details-to-cart, 
 
 See [ACCESSIBILITY_EVALUATION.md](ACCESSIBILITY_EVALUATION.md) for repeatable axe-core checks, keyboard/error assertions, raw evidence, the failed-then-passed storage-warning regression and remaining manual checks. `tests/cart.accessibility.cjs` additionally needs axe-core; its setup and optional output paths are documented there.
 
-Cart main content has zero detected axe violations in six tested states. Whole-page checks identify shared footer contrast and overflow problems, plus a shared header label/name mismatch; these remain open for team review. This is not a whole-page conformance claim. If storage fails during use, the existing live action status now warns that selections are available for the current visit only.
+Cart main content has zero detected axe violations in five tested states. Whole-page checks identify shared footer contrast and overflow problems, plus a shared header label/name mismatch; these remain open for team review. This is not a whole-page conformance claim. If storage fails during use, the existing live action status now warns that selections are available for the current visit only.
+
+## Local HTTP verification and report evidence — 15 December 2026
+
+`node modules/member3/tests/cart.http.cjs` starts an ephemeral server bound to 127.0.0.1, serves actual repository files and closes the server/browser on completion. It needs the same Playwright/Chrome setup as the browser suite. Optional CART_HTTP_REPORT and CART_HTTP_SCREENSHOT write a JSON result and main-content image.
+
+The real HTTP journey passed in Chrome 159: keyboard catalogue-to-cart, product-details handoff, shared header/footer loading, subtotal £3.14 and reload without duplicate additions. There were no observed failed file responses, page errors or cart CSP violations. No public deployment was evaluated. See evidence/cart-http-2026-12-15.json and [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) for contribution boundaries and remaining report/submission work.

@@ -171,101 +171,157 @@ h1 {
 /****************************************************************** made by Angel*/
 /****************************************************************** made by Jeff*/
 .site-footer {
-    background-color: green;
-    color: red;
-    font-family: Arial, sans-serif;
-    align-items: center;
-    justify-content: center;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    padding-left: 50px;
-    padding-right: 50px;
+    background-color: var(--jarm-dark);
+    color: var(--surface);
+    padding: 2.5rem clamp(1rem, 3vw, 2rem) 1.5rem;
+    margin-top: auto;
 }
 
-.footer-newletter-container{
-    width: 650px;
-    margin: 5px auto;
+.footer-newletter-container {
+    max-width: 42rem;
+    width: 100%;
+    margin: 0 auto 2rem;
     display: flex;
-    background-color: rgb(237, 245, 237);
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgb(221, 221, 221);
-    border-radius: 20px;
-    padding: 5px;
     flex-direction: column;
+    align-items: center;
+    background-color: var(--jarm-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
 }
 
 .footer-newletter-container h2 {
     text-align: center;
-    margin: 0px;
+    margin: 0 0 0.5rem;
+    color: var(--jarm-dark);
 }
 
 .letter-form {
-    padding: 20px;
+    padding: 1rem;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
-  }
-  
-  .letter-form input,
-  .letter-form button {
-    padding: 12px 18px;
+    gap: 0.9rem;
+    width: 100%;
+}
+
+.letter-form input,
+.letter-form button {
+    min-height: 2.75rem; /* 44px área táctil */
+    padding: 0.75rem 1.1rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+.letter-form input {
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.letter-form button {
+    background-color: var(--jarm-green);
+    color: var(--surface);
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
-  }
-  
-  .letter-form button {
-    background-color: #0b2239;
-    color: white;
+    font-weight: 700;
     cursor: pointer;
-  }
-
-
-.footer-columns-container{
-    display: flex;
-    background-color: yellow;
-    align-items: center;
-    justify-content: center;
-    border: 5px;
 }
 
-.footer-column{
-    margin-left: 10px;
-    margin-right: 10px;
-    width: 25%;
-    min-width: 300px;
-    display: flex;
-    background-color: orange;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
+.letter-form button:hover,
+.letter-form button:focus-visible {
+    background-color: var(--jarm-dark);
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
 }
 
-.footer-column ul{
+.footer-columns-container {
+    max-width: 75rem;
+    margin: 0 auto 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.footer-column {
+    flex: 1 1 13rem;
+}
+
+.footer-column h3 {
+    color: var(--jarm-light);
+    margin-bottom: 0.75rem;
+}
+
+.footer-column ul {
     list-style: none;
     padding-left: 0;
+    margin: 0;
 }
 
-.footer-info-container{
-    min-width: 50px;
+.footer-column a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--surface);
+    text-decoration: none;
+}
+
+.footer-column a:hover,
+.footer-column a:focus-visible {
+    color: var(--jarm-light);
+    text-decoration: underline;
+}
+
+.footer-info-container {
+    max-width: 75rem;
+    margin: 0 auto 1.5rem;
     display: flex;
-    background-color: purple;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    padding: 10px;
-    gap: 15px;
+    padding: 1.5rem 0;
+    gap: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+.footer-info-container video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+.footer-info-container p {
+    flex: 1 1 20rem;
+    margin: 0;
+    max-width: 65ch;
+}
 
 .footer-payment-social-container {
     max-width: 75rem;
     margin: 0 auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 5px;
+    gap: 1rem;
+}
+
+.payment-methods,
+.footer-community {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.footer-community a {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .pay-badge { padding: 4px 10px; border-radius: 4px; font-weight: bold; font-size: 0.85rem; }

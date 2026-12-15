@@ -18,3 +18,12 @@
 - No changes to catalogue, comparator or shared files. Integration contract documented in README.md for teammate agreement. WAVE, screen-reader review, real zoom and full-page shared-layout evaluation remain pending.
 - Upstream access dry-run still returned permission denied to reychelle-li despite the reported permission grant. Work can continue and be reviewed on Rachel's fork; invitation/permission acceptance may still need checking.
 - This milestone was performed and committed on the actual date, 14 December; no work is backdated to the planned earlier days.
+
+## 15 December 2026 — browsing-to-cart integration
+
+- Fetched both remotes. Rachel’s merged PR #2 is `cbf6682`; upstream main remains `34bc628` with no new changes to integrate. Created feature/cart-integration from origin/main. Original unbounded fetch stalled; bounded SSH retry succeeded. The first fetch later reported a remote-ref lock mismatch because the successful retry had already advanced origin/main; verified refs are correct.
+- Added shared cart-link.js/cart-link.css and minimal catalogue/product-details changes. Each eligible product has a product-specific Add to cart link outside existing detail links. Unavailable products have explanatory text. Pages explain that one pack is added before the cart opens.
+- Cart consumes one validated add parameter and removes it from URL history before updating state. Refresh therefore does not duplicate an add. Unknown, empty, repeated or unavailable requests preserve valid contents and display feedback. Browsing integration also works in the cart’s memory fallback without storage access.
+- This is a reviewable integration on Rachel’s fork; Angel’s approval has not been recorded. No shared header/footer or Muhammad comparator files were edited.
+- Verification on 15 December: 5 state tests and the expanded browser suite passed in Chrome 159.0.8154.59. New checks exercise actual catalogue/product navigation, keyboard activation, no nested product links, duplicate-on-refresh protection, invalid request handling, P017 unavailable state and blocked-storage handoff. Existing core cart and responsive tests also passed. JS syntax/whitespace checks passed.
+- Screenshot evidence captures the populated cart after catalogue/product navigation. WAVE, screen-reader announcements, actual zoom and deployed-server tests remain pending.

@@ -55,6 +55,47 @@ const products=JSON.parse(fs.readFileSync(path.join(root,'assets/data/products.j
  await page.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})});
  await page.reload();await loaded();assert.match(await page.locator('#cart-persistence').textContent(),/visit only/);
  await page.selectOption('#cart-product','P001');await page.getByRole('button',{name:'Add to cart',exact:true}).click();assert.equal(await page.locator('#cart-total').textContent(),'£1.89');
+ // A new context tests the actual browsing-to-cart journey with storage enabled.
+ const journey=await context.newPage();journey.on('pageerror',e=>errors.push(e.message));
+ await journey.goto('http://jarm.test/modules/member2/catalogue.html');
+ await journey.getByRole('link',{name:'Add to cart: Red Apples',exact:true}).waitFor();
+ assert.equal(await journey.locator('.product-card-link a').count(),0,'Cart links must not be nested inside product-detail links');
+ await journey.getByRole('link',{name:'Add to cart: Red Apples',exact:true}).focus();await journey.keyboard.press('Enter');
+ await journey.waitForURL('**/modules/member3/cart.html');
+ await journey.waitForFunction(()=>!document.querySelector('#cart-controls').disabled);
+ assert.equal(await journey.locator('#quantity-P001').inputValue(),'1');
+ assert.match(await journey.locator('#cart-status').textContent(),/Red Apples added/);
+ await journey.reload();await journey.waitForFunction(()=>!document.querySelector('#cart-controls').disabled);
+ assert.equal(await journey.locator('#quantity-P001').inputValue(),'1','Reload must not add twice');
+ await journey.goto('http://jarm.test/modules/member2/product.html?id=P002');
+ await journey.getByRole('link',{name:'Add to cart: Bananas',exact:true}).click();
+ await journey.waitForURL('**/modules/member3/cart.html');
+ await journey.waitForFunction(()=>document.querySelector('#cart-total').textContent==='£3.14');
+ if(process.env.CART_INTEGRATION_SCREENSHOT) await journey.locator('main').screenshot({path:process.env.CART_INTEGRATION_SCREENSHOT});
+ // Invalid/repeated query parameters must not change existing valid selections.
+ for(const query of ['?add=UNKNOWN','?add=','?add=P001&add=P002']) {
+  await journey.goto(url+query);await journey.waitForFunction(()=>!document.querySelector('#cart-controls').disabled);
+  assert.match(await journey.locator('#cart-status').textContent(),/could not be added/);
+  assert.equal(await journey.locator('#cart-total').textContent(),'£3.14');
+  assert.equal(new URL(journey.url()).searchParams.has('add'),false);
+ }
+ const unavailable=products.find(p=>p.inStock!==true||p.stockQuantity===0);
+ if(unavailable) {
+  await journey.goto('http://jarm.test/modules/member2/product.html?id='+unavailable.id);
+  await journey.locator('#product-cart-action .cart-entry-link').waitFor();
+  assert.equal(await journey.locator('#product-cart-action a').count(),0);
+  await journey.goto(url+'?add='+unavailable.id);await journey.waitForFunction(()=>!document.querySelector('#cart-controls').disabled);
+  assert.match(await journey.locator('#cart-status').textContent(),/unavailable/);
+ }
+ // The original page has storage blocked by an init script. Navigation handoff
+ // must still add a product for the current visit and consume the URL request.
+ await page.goto('http://jarm.test/modules/member2/product.html?id=P002');
+ await page.getByRole('link',{name:'Add to cart: Bananas',exact:true}).click();
+ await page.waitForURL('**/modules/member3/cart.html');await loaded();
+ assert.equal(await page.locator('#cart-total').textContent(),'£1.25');
+ assert.match(await page.locator('#cart-persistence').textContent(),/visit only/);
+ await journey.close();
+ console.log('PASS: keyboard catalogue → cart, product details → cart, one-time URL consumption, invalid/repeated requests, unavailable product and storage-blocked handoff.');
  fail=true;await page.reload();await page.waitForFunction(()=>document.querySelector('#cart-status').textContent.includes('could not be loaded'));
  assert.equal(await page.locator('#cart-controls').evaluate(el=>el.disabled),true);
  assert.deepEqual(errors,[]);

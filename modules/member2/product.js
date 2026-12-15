@@ -140,6 +140,8 @@ function displayProduct(product) {
     displayNutrition("nutrition-salt", nutrition.saltG, "g");
 
 
+    document.getElementById("product-cart-action").replaceChildren(createCartLink(product));
+
     document.title = product.name + " | JARM Supermarket";
 }
 

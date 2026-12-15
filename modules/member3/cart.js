@@ -83,7 +83,22 @@
                 if (hadFocus) productSelect.focus();
             }
         });
-        controls.disabled = false; render();
+        controls.disabled = false;
+        const incoming = new URL(window.location.href);
+        const requests = incoming.searchParams.getAll("add");
+        if (requests.length) {
+            // Consume before changing state: reload/back must not repeat an add.
+            incoming.searchParams.delete("add");
+            window.history.replaceState(window.history.state, "", incoming.pathname + incoming.search + incoming.hash);
+            try {
+                if (requests.length !== 1 || !requests[0]) throw new Error("Choose one valid product to add.");
+                cart.add(requests[0], 1);
+                const product = cart.products().find(item => item.id === requests[0]);
+                render(`${product.name} added to cart. Subtotal ${money(cart.total())}.`);
+            } catch (problem) {
+                render(`The requested product could not be added. ${problem.message}`);
+            }
+        } else render();
     } catch (error) {
         controls.disabled = true;
         get("cart-empty").textContent = "Cart contents cannot be shown until product information loads.";

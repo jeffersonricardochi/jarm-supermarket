@@ -1,7 +1,7 @@
 # Rachel — Member 3 shopping cart plan
 
 **Working role:** Member 3, Shopping Cart. Rachel has agreed to switch focus after reviewing existing team work; explicit named team allocation is not documented in GitHub issue #16.
-**Branch:** `feature/cart-page`, based on upstream `main` at `34bc628`.
+**Current branch:** `feature/cart-integration`, based on Rachel’s merged main at `cbf6682`. Initial cart branch: `feature/cart-page`, originally based on upstream `main` at `34bc628`.
 **Working days:** 12–16 December 2026. **Buffer:** 17 December.
 **Submission deadline:** before 15:00 GMT / 16:00 Lagos, Friday 18 December 2026.
 
@@ -69,4 +69,5 @@ Report target: 2,400–2,500 words with Harvard references, personal contributio
 
 - Role review completed; working focus changed to Member 3 by Rachel's instruction.
 - Comparator preserved. Working cart milestone implemented on 14 December: add/update/remove, accurate totals, persistence/fallback and responsive keyboard checks. See DEVELOPMENT_LOG.md and README.md.
-- Pending: team acknowledgement of allocation, shared cart API agreement, catalogue integration, WAVE/screen-reader/actual zoom checks, report update and upstream permission verification for `reychelle-li`.
+- Browsing integration implemented on 15 December and tested on the fork: catalogue/product links hand one product to the cart, including with storage blocked. Pending teammate review.
+- Pending: team acknowledgement of allocation, Angel’s integration review, WAVE/screen-reader/actual zoom checks, report update and upstream permission verification for `reychelle-li`.

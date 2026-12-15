@@ -1,6 +1,6 @@
 # Member 3 shopping cart
 
-Serve the repository root over HTTP and open `/modules/member3/cart.html`. The page currently includes its own product selector so the cart can be used independently of catalogue integration. This prototype does not place orders, take payment, calculate delivery charges or reserve stock.
+Serve the repository root over HTTP and open `/modules/member3/cart.html`. The page includes its own product selector and accepts Add to cart links from the catalogue and product details. Each browsing link adds one pack and opens the cart, where quantities can be changed. This prototype does not place orders, take payment, calculate delivery charges or reserve stock.
 
 ## Implemented
 
@@ -36,3 +36,13 @@ node modules/member3/tests/cart.browser.cjs
 If provided by a separate runtime, set NODE_PATH to its node_modules. Optional PLAYWRIGHT_EXECUTABLE_PATH selects a Chrome executable; CART_SCREENSHOT writes a main-content screenshot. Tests serve local repository files using Playwright request routing and fixtures, rather than a deployed server.
 
 Verification on 14 December 2026: five state tests and browser suite passed in Chrome 159.0.8154.59. Screenshot: `evidence/cart-milestone-mobile.png`. Keyboard tests cover remove/clear activation and focus recovery. Root font enlargement is a proxy, not actual browser zoom. WAVE, screen-reader announcements, real browser zoom, shared footer defects and catalogue integration remain outstanding; no whole-page conformance claim is made.
+
+## Browsing integration — 15 December 2026
+
+`cart-link.js` creates accessible navigation links using the same eligibility rules as cart state. Links sit outside product-card detail links, so buttons/links are not nested. The scoped cart-link.css is shared by the two browsing pages. These small Member 2 integration changes are on Rachel’s fork for Angel’s review; no teammate approval is claimed.
+
+An Add to cart link navigates to `cart.html?add=P001`. The cart validates the requested ID, adds one pack and removes all add parameters using history.replaceState before mutating cart state. This prevents refresh from repeating the add, including when the request fails. Unknown, empty or multiple IDs produce a clear message without changing valid selections. Unrelated query parameters and the fragment are retained. A failed catalogue fetch leaves the request available for a later retry.
+
+The navigation approach avoids needing two independent storage writers and works with the cart’s memory fallback when storage is denied. Such carts still cannot survive later page navigation; the cart explains that limitation. This is a prototype navigation action, not an order or payment. Backend/transactional behaviour remains out of scope.
+
+Tests now cover keyboard catalogue-to-cart navigation, product-details-to-cart, reload protection, invalid/repeated request parameters, unavailable products and blocked-storage handoff. Set CART_INTEGRATION_SCREENSHOT when running the browser suite to capture the populated cart after browsing. WAVE, screen readers, actual browser zoom and deployed-site evaluation remain pending.

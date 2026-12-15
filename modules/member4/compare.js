@@ -367,3 +367,33 @@ clearButton.addEventListener("click", () => {
     announce("Comparison cleared.");
     selectA.focus();
 });
+// Load products and ethical information, then set up the page
+async function loadComparator() {
+    try {
+        const response = await fetch("../../assets/data/products.json");
+        if (!response.ok) {
+            throw new Error("Unable to load products");
+        }
+        allProducts = await response.json();
+    } catch (error) {
+        console.error(error);
+        announce("Sorry, products could not be loaded.");
+        compareForm.hidden = true;
+        resultArea.hidden = false;
+        resultArea.textContent = "Sorry, products could not be loaded. Please try again later.";
+        return;
+    }
+
+    // Ethical information is extra, so the page still works if it fails to load
+    try {
+        const response = await fetch("ethical.json");
+        if (response.ok) {
+            ethicalInfo = await response.json();
+        }
+    } catch (error) {
+        console.warn("Ethical information could not be loaded.");
+    }
+
+    fillDropdown(selectA);
+    fillDropdown(selectB);
+}

@@ -203,3 +203,71 @@ function certificationText(value) {
     }
     return "Not verified";
 }
+
+// Build and show the full comparison table
+function showComparison(productA, productB) {
+    resultArea.replaceChildren();
+
+    const heading = document.createElement("h2");
+    heading.id = "result-heading";
+    heading.tabIndex = -1;
+    heading.textContent = productA.name + " compared with " + productB.name;
+
+    // Warn the user if one product is measured per 100g and the other per 100ml
+    const basisNote = document.createElement("p");
+    basisNote.className = "compare-note";
+    if (productA.nutritionPer === productB.nutritionPer) {
+        basisNote.textContent = "Nutrition values are per " + productA.nutritionPer + ".";
+    } else {
+        basisNote.textContent = "Note: " + productA.name + " is measured per " + productA.nutritionPer +
+            " and " + productB.name + " per " + productB.nutritionPer + ", so compare nutrition with care.";
+    }
+
+    // Scrollable box so the table also works on small screens
+    const tableWrap = document.createElement("div");
+    tableWrap.className = "table-wrap";
+    tableWrap.tabIndex = 0;
+    tableWrap.setAttribute("role", "region");
+    tableWrap.setAttribute("aria-label", "Comparison table, scroll sideways on small screens");
+
+    const table = document.createElement("table");
+    table.className = "compare-table";
+
+    const caption = document.createElement("caption");
+    caption.textContent = "Side-by-side comparison of " + productA.name + " and " + productB.name;
+
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    const featureHeading = document.createElement("th");
+    featureHeading.scope = "col";
+    featureHeading.textContent = "Feature";
+    headRow.append(featureHeading, productHeading(productA), productHeading(productB));
+    thead.appendChild(headRow);
+
+    const tbody = document.createElement("tbody");
+    const nutritionA = productA.nutrition;
+    const nutritionB = productB.nutrition;
+
+    addRow(tbody, "Category", productA.category, productB.category);
+    addRow(tbody, "Pack size", productA.size, productB.size);
+    addNumberRow(tbody, "Price", productA.price, productB.price,
+        formatPrice(productA.price), formatPrice(productB.price), true);
+    addRow(tbody, "Availability",
+        productA.inStock ? "In stock" : "Out of stock",
+        productB.inStock ? "In stock" : "Out of stock");
+    addNumberRow(tbody, "Energy", nutritionA.energyKcal, nutritionB.energyKcal,
+        nutritionA.energyKcal + " kcal", nutritionB.energyKcal + " kcal", true);
+    addTrafficRow(tbody, "Fat", productA, productB, "fatG");
+    addTrafficRow(tbody, "Of which saturates", productA, productB, "saturatesG");
+    addTrafficRow(tbody, "Sugars", productA, productB, "sugarsG");
+    addTrafficRow(tbody, "Salt", productA, productB, "saltG");
+    addNumberRow(tbody, "Fibre", nutritionA.fibreG, nutritionB.fibreG,
+        nutritionA.fibreG + " g", nutritionB.fibreG + " g", false);
+    addNumberRow(tbody, "Protein", nutritionA.proteinG, nutritionB.proteinG,
+        nutritionA.proteinG + " g", nutritionB.proteinG + " g", false);
+
+    table.append(caption, thead, tbody);
+    tableWrap.appendChild(table);
+    resultArea.append(heading, basisNote, tableWrap);
+    resultArea.hidden = false;
+}

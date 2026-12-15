@@ -140,3 +140,30 @@ function addNumberRow(tbody, heading, numberA, numberB, textA, textB, lowerIsBet
 
     addRow(tbody, heading, cellA, cellB);
 }
+
+// Build a cell that shows the amount and its traffic light
+function trafficCell(product, nutrient) {
+    const cell = document.createElement("td");
+    const level = getTrafficLight(product, nutrient);
+    const light = document.createElement("span");
+
+    light.className = "traffic-light traffic-light--" + level.toLowerCase();
+    light.textContent = level;
+
+    cell.append(product.nutrition[nutrient] + " g ", light);
+    return cell;
+}
+
+// Add a traffic light row and mark the lower value as the better choice
+function addTrafficRow(tbody, heading, productA, productB, nutrient) {
+    const cellA = trafficCell(productA, nutrient);
+    const cellB = trafficCell(productB, nutrient);
+    const amountA = productA.nutrition[nutrient];
+    const amountB = productB.nutrition[nutrient];
+
+    if (amountA !== amountB) {
+        addBetterBadge(amountA < amountB ? cellA : cellB);
+    }
+
+    addRow(tbody, heading, cellA, cellB);
+}

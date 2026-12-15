@@ -271,26 +271,31 @@ function showComparison(productA, productB) {
     addRow(tbody, "Allergens", allergenText(productA.allergens), allergenText(productB.allergens));
     addRow(tbody, "May contain", allergenText(productA.mayContain), allergenText(productB.mayContain));
     addRow(tbody, "Halal",
-certificationText(productA.religiousCertifications.halal),
-certificationText(productB.religiousCertifications.halal));
-addRow(tbody, "Kosher",
-certificationText(productA.religiousCertifications.kosher),
-certificationText(productB.religiousCertifications.kosher));
-addRow(tbody, "Ethical impact",
-ethicalInfo[productA.id] || "No information",
-ethicalInfo[productB.id] || "No information");
-table.append(caption, thead, tbody);
-tableWrap.appendChild(table);
-const hint = document.createElement("p");
-hint.className = "compare-note";
-hint.textContent = "\"Better choice\" marks the lower price, energy, fat, saturates, sugars and salt, " +
-"and the higher fibre and protein. Always check the product packaging for allergens.";
-resultArea.append(heading, basisNote, tableWrap, hint);
-resultArea.hidden = false;
-// Update the address bar so the comparison can be bookmarked or shared
-history.replaceState(null, "", "compare.html?a=" + encodeURIComponent(productA.id) +
-"&b=" + encodeURIComponent(productB.id));
+        certificationText(productA.religiousCertifications.halal),
+        certificationText(productB.religiousCertifications.halal));
+    addRow(tbody, "Kosher",
+        certificationText(productA.religiousCertifications.kosher),
+        certificationText(productB.religiousCertifications.kosher));
+    addRow(tbody, "Ethical impact",
+        ethicalInfo[productA.id] || "No information",
+        ethicalInfo[productB.id] || "No information");
+
+    table.append(caption, thead, tbody);
+    tableWrap.appendChild(table);
+
+    const hint = document.createElement("p");
+    hint.className = "compare-note";
+    hint.textContent = "\"Better choice\" marks the lower price, energy, fat, saturates, sugars and salt, " +
+        "and the higher fibre and protein. Always check the product packaging for allergens.";
+
+    resultArea.append(heading, basisNote, tableWrap, hint);
+    resultArea.hidden = false;
+
+    // Update the address bar so the comparison can be bookmarked or shared
+    history.replaceState(null, "", "compare.html?a=" + encodeURIComponent(productA.id) +
+        "&b=" + encodeURIComponent(productB.id));
 }
+
 // Remove all error messages from the form
 function clearErrors() {
     [selectA, selectB].forEach(select => {
@@ -319,6 +324,7 @@ function showErrors(errors) {
     errorSummary.hidden = false;
     errorSummary.focus();
 }
+
 // Check the form, then compare the two products
 compareForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -367,6 +373,7 @@ clearButton.addEventListener("click", () => {
     announce("Comparison cleared.");
     selectA.focus();
 });
+
 // Load products and ethical information, then set up the page
 async function loadComparator() {
     try {
@@ -396,4 +403,22 @@ async function loadComparator() {
 
     fillDropdown(selectA);
     fillDropdown(selectB);
+
+    // Links like compare.html?a=P010&b=P009 open a ready-made comparison.
+    // A product page can send only ?a=P010 to pre-select the first product.
+    const params = new URLSearchParams(window.location.search);
+    const productA = findProduct(params.get("a"));
+    const productB = findProduct(params.get("b"));
+
+    if (productA) {
+        selectA.value = productA.id;
+    }
+    if (productB) {
+        selectB.value = productB.id;
+    }
+    if (productA && productB && productA.id !== productB.id) {
+        showComparison(productA, productB);
+    }
 }
+
+loadComparator();

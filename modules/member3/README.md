@@ -15,7 +15,7 @@ Load `cart-state.js` before a consuming script. `JarmCart.createCart(products, s
 
 State operations: `add(productId, quantity)`, `update(productId, quantity)`, `remove(productId)`, `clear()`, `lines()`, `total()` (pence), `notices()` and `isPersistent()`. Invalid add/update throws a descriptive Error. `JarmCart.KEY` is `jarmCart:v1`; payload contains only version, IDs and integer quantities. `reload()` reads external changes; the cart UI listens for the browser storage event. Use one instance per page and reload before acting on an external change.
 
-This is an implemented candidate contract, pending agreement with Angel/Muhammad. No Member 2/4 files were edited. Saved prices are never trusted; missing/invalid price, unknown stock status or unavailable products cannot be added. Missing stock quantity uses the documented cap of 99. Restoring invalid/stale entries drops them and reports a notice; valid entries remain.
+This is an implemented candidate contract, pending agreement with Angel/Muhammad. Browsing integration makes small Member 2 changes described below; Member 4 files are not changed by the cart work. Saved prices are never trusted; missing/invalid price, unknown stock status or unavailable products cannot be added. Missing stock quantity uses the documented cap of 99. Restoring invalid/stale entries drops them and reports a notice; valid entries remain.
 
 Browser storage is shared across tabs but is not a transaction system. Simultaneous edits can still overwrite each other. A production checkout needs server-side pricing, availability, persistence and concurrency controls.
 
@@ -46,3 +46,9 @@ An Add to cart link navigates to `cart.html?add=P001`. The cart validates the re
 The navigation approach avoids needing two independent storage writers and works with the cart’s memory fallback when storage is denied. Such carts still cannot survive later page navigation; the cart explains that limitation. This is a prototype navigation action, not an order or payment. Backend/transactional behaviour remains out of scope.
 
 Tests now cover keyboard catalogue-to-cart navigation, product-details-to-cart, reload protection, invalid/repeated request parameters, unavailable products and blocked-storage handoff. Set CART_INTEGRATION_SCREENSHOT when running the browser suite to capture the populated cart after browsing. WAVE, screen readers, actual browser zoom and deployed-site evaluation remain pending.
+
+## Accessibility evaluation — 15 December 2026
+
+See [ACCESSIBILITY_EVALUATION.md](ACCESSIBILITY_EVALUATION.md) for repeatable axe-core checks, keyboard/error assertions, raw evidence, the failed-then-passed storage-warning regression and remaining manual checks. `tests/cart.accessibility.cjs` additionally needs axe-core; its setup and optional output paths are documented there.
+
+Cart main content has zero detected axe violations in six tested states. Whole-page checks identify shared footer contrast and overflow problems, plus a shared header label/name mismatch; these remain open for team review. This is not a whole-page conformance claim. If storage fails during use, the existing live action status now warns that selections are available for the current visit only.

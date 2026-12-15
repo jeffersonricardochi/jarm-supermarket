@@ -1,7 +1,7 @@
 # Rachel — Member 3 shopping cart plan
 
 **Working role:** Member 3, Shopping Cart. Rachel has agreed to switch focus after reviewing existing team work; explicit named team allocation is not documented in GitHub issue #16.
-**Current branch:** `feature/cart-integration`, based on Rachel’s merged main at `cbf6682`. Initial cart branch: `feature/cart-page`, originally based on upstream `main` at `34bc628`.
+**Current branch:** `feature/cart-accessibility`, based on Rachel’s merged PR #3 at `0b1d929`. Initial cart branch: `feature/cart-page`, originally based on upstream `main` at `34bc628`.
 **Working days:** 12–16 December 2026. **Buffer:** 17 December.
 **Submission deadline:** before 15:00 GMT / 16:00 Lagos, Friday 18 December 2026.
 
@@ -9,7 +9,7 @@
 
 The README assigns Member 1 to Home/Deals, Member 2 to Catalogue and Member 4 to the Comparator. Current contributions map these to Jefferson, Angel and Muhammad respectively. Member 3 contains only empty example files, and no cart-specific issue, open PR or feature branch was found in the repository review on 12 December. This is repository evidence, not proof that no offline work exists.
 
-Rachel previously implemented a comparator while working under the Member 4 assumption. It is preserved on `origin/feature/compare-page` at `ef807db` and on Rachel's fork main after merged PR #1 (`f6338ef`). Do not delete, overwrite, copy attribution from, or merge Muhammad's comparator without coordination. The cart branch starts from upstream main so comparator changes are not bundled into the cart review.
+Rachel previously implemented a comparator while working under the Member 4 assumption. It is preserved on `origin/feature/compare-page` at `ef807db` and on Rachel's fork main after merged PR #1 (`f6338ef`). Do not delete, overwrite, copy attribution from, or merge Muhammad's comparator without coordination. The original cart branch started from upstream main to keep its initial review focused. Later milestones are based on Rachel's merged fork main, which also contains that comparator; check the full diff before a team PR.
 
 ## Deliverable and scope
 
@@ -17,8 +17,8 @@ Implement `cart.html`, `cart.js`, `cart.css`, a small reusable cart-state script
 
 ### Current integration baseline
 
-- Shared header already links to `/modules/member3/cart.html`; the page does not yet exist.
-- Catalogue/product details use `assets/data/products.json`. Catalogue cards link to product details; neither page currently implements add-to-cart behaviour.
+- At initial planning, the shared header linked to a missing cart page. The cart page is now implemented.
+- Catalogue/product details use `assets/data/products.json`. Add-to-cart browsing links are implemented and merged into Rachel's fork; teammate review remains pending.
 - Use existing HTML/CSS/vanilla JavaScript, shared layout, global tokens and external deferred scripts compatible with the CSP.
 - Coordinate add-to-cart controls with Angel before editing Member 2 files. Coordinate a cart interface with Muhammad if his comparator needs it. No messages or interface agreements have been completed.
 - Keep the cart independently testable while integration is pending: include a clearly labelled product selector and Add to cart control on the cart page, using the actual catalogue.
@@ -70,4 +70,6 @@ Report target: 2,400–2,500 words with Harvard references, personal contributio
 - Role review completed; working focus changed to Member 3 by Rachel's instruction.
 - Comparator preserved. Working cart milestone implemented on 14 December: add/update/remove, accurate totals, persistence/fallback and responsive keyboard checks. See DEVELOPMENT_LOG.md and README.md.
 - Browsing integration implemented on 15 December and tested on the fork: catalogue/product links hand one product to the cart, including with storage blocked. Pending teammate review.
-- Pending: team acknowledgement of allocation, Angel’s integration review, WAVE/screen-reader/actual zoom checks, report update and upstream permission verification for `reychelle-li`.
+- PR #3 merged on Rachel's fork. Accessibility milestone on 15 December: six scoped axe scans, whole-page findings, keyboard/error assertions and live storage-loss warning fix. See ACCESSIBILITY_EVALUATION.md for evidence and limits.
+- Pending: team acknowledgement of allocation, Angel’s integration review, shared-layout fixes, WAVE/screen-reader/actual zoom checks and report update. Team push access is still pending; continue via Rachel's fork without retrying team pushes.
+- Before a team PR, review the full diff: Rachel's fork main also contains the earlier comparator, so a direct fork-main PR would include more than the cart. Prepare a cart-only integration branch from current upstream if the team wants that scope.

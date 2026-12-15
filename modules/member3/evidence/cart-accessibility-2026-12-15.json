@@ -1,0 +1,944 @@
+{
+  "testedAt": "2026-12-15T08:38:37.958Z",
+  "browser": "159.0.8154.59",
+  "method": "Local repository files served through Playwright routing; no deployed server. Root text resizing is not browser zoom. Automated results do not establish WCAG conformance.",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "scans": [
+    {
+      "state": "empty",
+      "scope": "Member 3 main content",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-allowed-role",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "duplicate-id-aria",
+        "empty-heading",
+        "form-field-multiple-labels",
+        "heading-order",
+        "label-title-only",
+        "label",
+        "landmark-main-is-top-level",
+        "landmark-no-duplicate-main",
+        "landmark-unique",
+        "link-name",
+        "list",
+        "nested-interactive",
+        "select-name",
+        "tabindex",
+        "target-size"
+      ]
+    },
+    {
+      "state": "missing product error",
+      "scope": "Member 3 main content",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-allowed-role",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "duplicate-id-aria",
+        "empty-heading",
+        "form-field-multiple-labels",
+        "heading-order",
+        "label-title-only",
+        "label",
+        "landmark-main-is-top-level",
+        "landmark-no-duplicate-main",
+        "landmark-unique",
+        "link-name",
+        "list",
+        "nested-interactive",
+        "select-name",
+        "tabindex",
+        "target-size"
+      ]
+    },
+    {
+      "state": "populated",
+      "scope": "Member 3 main content",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-allowed-role",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "duplicate-id-aria",
+        "empty-heading",
+        "form-field-multiple-labels",
+        "heading-order",
+        "label-content-name-mismatch",
+        "label-title-only",
+        "label",
+        "landmark-main-is-top-level",
+        "landmark-no-duplicate-main",
+        "landmark-unique",
+        "link-name",
+        "list",
+        "listitem",
+        "nested-interactive",
+        "select-name",
+        "tabindex",
+        "target-size"
+      ]
+    },
+    {
+      "state": "populated",
+      "scope": "whole page including shared header/footer",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#edf5ed",
+                    "contrastRatio": 3.59,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<section class=\"footer-newletter-container\">",
+                      "target": [
+                        ".footer-newletter-container"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 3.59 (foreground color: #ff0000, background color: #edf5ed, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<p>Be the first to discover our offers by signing up for our newsletter!</p>",
+              "target": [
+                ".footer-newletter-container > p"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.59 (foreground color: #ff0000, background color: #edf5ed, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "14.0pt (18.72px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "3:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">",
+                      "target": [
+                        ".footer-column:nth-child(1)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 14.0pt (18.72px), font weight: bold). Expected contrast ratio of 3:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h3>About Us</h3>",
+              "target": [
+                ".footer-column:nth-child(1) > h3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 14.0pt (18.72px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "14.0pt (18.72px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "3:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">",
+                      "target": [
+                        ".footer-column:nth-child(2)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 14.0pt (18.72px), font weight: bold). Expected contrast ratio of 3:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h3>Our Services</h3>",
+              "target": [
+                ".footer-column:nth-child(2) > h3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 14.0pt (18.72px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "14.0pt (18.72px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "3:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">\n            <h3>JARM Group</h3>\n            <ul>\n                <li>Our story</li>\n                <li>JARM Sponsoring (non-profit organizations)</li>\n                <li>Work at JARM</li>\n            </ul>\n        </div>",
+                      "target": [
+                        ".footer-column:nth-child(3)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 14.0pt (18.72px), font weight: bold). Expected contrast ratio of 3:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h3>JARM Group</h3>",
+              "target": [
+                ".footer-column:nth-child(3) > h3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 14.0pt (18.72px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">\n            <h3>JARM Group</h3>\n            <ul>\n                <li>Our story</li>\n                <li>JARM Sponsoring (non-profit organizations)</li>\n                <li>Work at JARM</li>\n            </ul>\n        </div>",
+                      "target": [
+                        ".footer-column:nth-child(3)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<li>Our story</li>",
+              "target": [
+                ".footer-column:nth-child(3) > ul > li:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">\n            <h3>JARM Group</h3>\n            <ul>\n                <li>Our story</li>\n                <li>JARM Sponsoring (non-profit organizations)</li>\n                <li>Work at JARM</li>\n            </ul>\n        </div>",
+                      "target": [
+                        ".footer-column:nth-child(3)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<li>JARM Sponsoring (non-profit organizations)</li>",
+              "target": [
+                ".footer-column:nth-child(3) > ul > li:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">\n            <h3>JARM Group</h3>\n            <ul>\n                <li>Our story</li>\n                <li>JARM Sponsoring (non-profit organizations)</li>\n                <li>Work at JARM</li>\n            </ul>\n        </div>",
+                      "target": [
+                        ".footer-column:nth-child(3)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<li>Work at JARM</li>",
+              "target": [
+                ".footer-column:nth-child(3) > ul > li:nth-child(3)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "14.0pt (18.72px)",
+                    "fontWeight": "bold",
+                    "messageKey": null,
+                    "expectedContrastRatio": "3:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">\n            <h3>Do you need Assistance ?</h3>\n            <ul>\n                <li>General guarantees conditions</li>\n                <li>Contact us</li>\n                <li>Data protection information</li>\n            </ul>\n        </div>",
+                      "target": [
+                        ".footer-column:nth-child(4)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 14.0pt (18.72px), font weight: bold). Expected contrast ratio of 3:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<h3>Do you need Assistance ?</h3>",
+              "target": [
+                ".footer-column:nth-child(4) > h3"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 14.0pt (18.72px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">\n            <h3>Do you need Assistance ?</h3>\n            <ul>\n                <li>General guarantees conditions</li>\n                <li>Contact us</li>\n                <li>Data protection information</li>\n            </ul>\n        </div>",
+                      "target": [
+                        ".footer-column:nth-child(4)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<li>General guarantees conditions</li>",
+              "target": [
+                ".footer-column:nth-child(4) > ul > li:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">\n            <h3>Do you need Assistance ?</h3>\n            <ul>\n                <li>General guarantees conditions</li>\n                <li>Contact us</li>\n                <li>Data protection information</li>\n            </ul>\n        </div>",
+                      "target": [
+                        ".footer-column:nth-child(4)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<li>Contact us</li>",
+              "target": [
+                ".footer-column:nth-child(4) > ul > li:nth-child(2)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#ffa500",
+                    "contrastRatio": 2.02,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<div class=\"footer-column\">\n            <h3>Do you need Assistance ?</h3>\n            <ul>\n                <li>General guarantees conditions</li>\n                <li>Contact us</li>\n                <li>Data protection information</li>\n            </ul>\n        </div>",
+                      "target": [
+                        ".footer-column:nth-child(4)"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<li>Data protection information</li>",
+              "target": [
+                ".footer-column:nth-child(4) > ul > li:nth-child(3)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.02 (foreground color: #ff0000, background color: #ffa500, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#800080",
+                    "contrastRatio": 2.35,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<section class=\"footer-info-container\">",
+                      "target": [
+                        ".footer-info-container"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 2.35 (foreground color: #ff0000, background color: #800080, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<p>",
+              "target": [
+                ".footer-info-container > p"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.35 (foreground color: #ff0000, background color: #800080, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "fgColor": "#ff0000",
+                    "bgColor": "#008000",
+                    "contrastRatio": 1.28,
+                    "fontSize": "12.0pt (16px)",
+                    "fontWeight": "normal",
+                    "messageKey": null,
+                    "expectedContrastRatio": "4.5:1"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<footer class=\"site-footer\">",
+                      "target": [
+                        "footer"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Element has insufficient color contrast of 1.28 (foreground color: #ff0000, background color: #008000, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<p>JARM Team 2026 - All rights reserved</p>",
+              "target": [
+                ".footer-payment-social-container > p"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.28 (foreground color: #ff0000, background color: #008000, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "Text inside the element is not included in the accessible name"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<a class=\"brand\" href=\"/index.html\" aria-label=\"JARM Supermarket home\">",
+              "target": [
+                ".brand"
+              ],
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "color-contrast",
+                  "data": {
+                    "contrastRatio": 0,
+                    "fontSize": "16.5pt (22px)",
+                    "fontWeight": "bold",
+                    "messageKey": "shortTextContent",
+                    "expectedContrastRatio": "3:1"
+                  },
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "Element content is too short to determine if it is actual text content"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<text x=\"18\" y=\"25\" fill=\"#fff\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"22\" text-anchor=\"middle\">f</text>",
+              "target": [
+                "text"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "label-content-name-mismatch",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "Unable to determine if the visible text is part of the accessible name"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<a href=\"#\" aria-label=\"Visit JARM Supermarket on Facebook\">",
+              "target": [
+                "a[href=\"#\"]:nth-child(1)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            }
+          ]
+        },
+        {
+          "id": "video-caption",
+          "impact": "critical",
+          "tags": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag122",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT17.a",
+            "EN-301-549",
+            "EN-9.1.2.2",
+            "RGAAv4",
+            "RGAA-4.3.1"
+          ],
+          "description": "Ensure <video> elements have captions",
+          "help": "<video> elements must have captions",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/video-caption?application=axeAPI",
+          "nodes": [
+            {
+              "any": [],
+              "all": [],
+              "none": [
+                {
+                  "id": "caption",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "critical",
+                  "message": "Check that captions are available for the element"
+                }
+              ],
+              "impact": "critical",
+              "html": "<video width=\"450\" controls=\"\" aria-label=\"Video showcasing...\">\n                <source src=\"/assets/videos/fresh-products-bag.mp4\" type=\"video/mp4\">\n                Your browser does not support HTML5 video.\n            </video>",
+              "target": [
+                "video"
+              ],
+              "failureSummary": "Fix all of the following:\n  Check that captions are available for the element"
+            }
+          ]
+        }
+      ],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-allowed-role",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "empty-heading",
+        "form-field-multiple-labels",
+        "heading-order",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "image-redundant-alt",
+        "label-content-name-mismatch",
+        "label-title-only",
+        "label",
+        "landmark-banner-is-top-level",
+        "landmark-contentinfo-is-top-level",
+        "landmark-main-is-top-level",
+        "landmark-no-duplicate-banner",
+        "landmark-no-duplicate-contentinfo",
+        "landmark-no-duplicate-main",
+        "landmark-one-main",
+        "landmark-unique",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport-large",
+        "meta-viewport",
+        "nested-interactive",
+        "page-has-heading-one",
+        "region",
+        "select-name",
+        "skip-link",
+        "tabindex",
+        "target-size"
+      ]
+    },
+    {
+      "state": "invalid quantity error",
+      "scope": "Member 3 main content",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-allowed-role",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "duplicate-id-aria",
+        "empty-heading",
+        "form-field-multiple-labels",
+        "heading-order",
+        "label-content-name-mismatch",
+        "label-title-only",
+        "label",
+        "landmark-main-is-top-level",
+        "landmark-no-duplicate-main",
+        "landmark-unique",
+        "link-name",
+        "list",
+        "listitem",
+        "nested-interactive",
+        "select-name",
+        "tabindex",
+        "target-size"
+      ]
+    },
+    {
+      "state": "storage write failure",
+      "scope": "Member 3 main content",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.14.1"
+      },
+      "violations": [],
+      "incomplete": [],
+      "passes": [
+        "aria-allowed-attr",
+        "aria-allowed-role",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "color-contrast",
+        "duplicate-id-aria",
+        "empty-heading",
+        "form-field-multiple-labels",
+        "heading-order",
+        "label-content-name-mismatch",
+        "label-title-only",
+        "label",
+        "landmark-main-is-top-level",
+        "landmark-no-duplicate-main",
+        "landmark-unique",
+        "link-name",
+        "list",
+        "listitem",
+        "nested-interactive",
+        "select-name",
+        "tabindex",
+        "target-size"
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "text": "100%",
+      "mainFits": true,
+      "pageFits": false,
+      "pageWidth": 790
+    },
+    {
+      "width": 320,
+      "text": "200%",
+      "mainFits": true,
+      "pageFits": false,
+      "pageWidth": 790
+    },
+    {
+      "width": 768,
+      "text": "100%",
+      "mainFits": true,
+      "pageFits": false,
+      "pageWidth": 1014
+    },
+    {
+      "width": 768,
+      "text": "200%",
+      "mainFits": true,
+      "pageFits": false,
+      "pageWidth": 1014
+    },
+    {
+      "width": 1280,
+      "text": "100%",
+      "mainFits": true,
+      "pageFits": true,
+      "pageWidth": 1280
+    },
+    {
+      "width": 1280,
+      "text": "200%",
+      "mainFits": true,
+      "pageFits": true,
+      "pageWidth": 1280
+    }
+  ],
+  "storageFailure": {
+    "selectionRetained": true,
+    "liveWarning": true,
+    "visibleWarning": true
+  }
+}

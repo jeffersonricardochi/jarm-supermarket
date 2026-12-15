@@ -10,6 +10,7 @@
         let storage;
         try { storage = window.localStorage; } catch { storage = null; }
         const cart = JarmCart.createCart(await response.json(), storage);
+        let wasPersistent = cart.isPersistent();
         for (const product of cart.products()) {
             const option = document.createElement("option");
             option.value = product.id;
@@ -56,9 +57,13 @@
             get("cart-empty").hidden = lines.length > 0;
             get("cart-summary").hidden = lines.length === 0;
             get("cart-total").textContent = money(cart.total());
-            get("cart-persistence").textContent = cart.isPersistent() ? "Your cart is saved in this browser. Clear it when finished on a shared device." : "Your cart is available for this visit only. Browser storage is unavailable; reloading may lose your selections.";
+            const persistent = cart.isPersistent();
+            const persistenceLost = wasPersistent && !persistent;
+            wasPersistent = persistent;
+            get("cart-persistence").textContent = persistent ? "Your cart is saved in this browser. Clear it when finished on a shared device." : "Your cart is available for this visit only. Browser storage is unavailable; reloading may lose your selections.";
             get("cart-notice").textContent = cart.notices().join(" ");
             status.textContent = message || "Products loaded. Your cart is ready.";
+            if (persistenceLost) status.textContent += " Browser storage is unavailable. Your cart is now available for this visit only; reloading may lose your selections.";
         }
         get("cart-add").addEventListener("submit", event => {
             event.preventDefault();

@@ -291,3 +291,31 @@ resultArea.hidden = false;
 history.replaceState(null, "", "compare.html?a=" + encodeURIComponent(productA.id) +
 "&b=" + encodeURIComponent(productB.id));
 }
+// Remove all error messages from the form
+function clearErrors() {
+    [selectA, selectB].forEach(select => {
+        select.removeAttribute("aria-invalid");
+        document.getElementById(select.id + "-error").textContent = "";
+    });
+    errorList.replaceChildren();
+    errorSummary.hidden = true;
+}
+
+// Show errors next to each field and in a summary at the top
+function showErrors(errors) {
+    errors.forEach(error => {
+        const select = document.getElementById(error.id);
+        select.setAttribute("aria-invalid", "true");
+        document.getElementById(error.id + "-error").textContent = error.message;
+
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = "#" + error.id;
+        link.textContent = error.message;
+        item.appendChild(link);
+        errorList.appendChild(item);
+    });
+
+    errorSummary.hidden = false;
+    errorSummary.focus();
+}

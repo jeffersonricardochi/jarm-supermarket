@@ -31,7 +31,7 @@ The Word report and editable prose are stored outside the repository in the work
 - [ ] Add student ID; review and personalise the report, confirm role acknowledgement and contribution boundaries.
 - [ ] Complete WAVE, assistive-technology, actual browser zoom and visual keyboard checks; record actual results and retests. The brief permits an appropriate evaluation tool such as WAVE or Lighthouse; axe is the automated tool currently used. Do not claim WAVE results from axe output.
 - [ ] Resolve/review shared findings with the relevant teammates and repeat whole-page evaluation. Retain explicit limitations for anything unresolved.
-- [ ] Review the team PR scope. Fork main includes the earlier comparator: use a cart-only branch from current upstream if needed, preserving commit attribution and Muhammad's work.
+- [x] Prepare a cart-only team branch from upstream/main: feature/cart-team carries the five cart milestones with original authorship/dates preserved. Its diff contains no Member 4 changes. Team review/merge is still pending.
 - [ ] Confirm team integration and repeat the journey on the final deployment/serving configuration. Local HTTP is not public-deployment evidence.
 - [ ] Verify tutor `mspbarry` has access to the team repository. This is an assignment requirement; no invitation has been sent or verified here.
 - [ ] Package the personally contributed files and any shared dependencies required to run them. Keep this manifest with the artefact and identify integration edits clearly; exclude credentials, Git internals and installed test dependencies.

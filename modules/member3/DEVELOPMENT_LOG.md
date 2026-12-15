@@ -44,3 +44,11 @@
 - Corrected an interpretation error in the previous notes: the raw JSON contains five scoped cart-state scans and one whole-page scan (six scans total). The original raw evidence is unchanged; zero detected violations applies to each of the five scoped states.
 - Re-read the coursework requirements and revised the working Word report outside the repository: approximately 2,426 main-body words including headings, actual implementation/results, Harvard references, two screenshots and an evidence table. References verified against primary W3C, BCS and legislation sources. Added SUBMISSION_CHECKLIST.md with contribution boundaries and remaining evaluation/integration steps.
 - Report remains a draft: student ID, personal review, manual tests and final team/deployment outcomes remain pending. No participant research, screen-reader results or whole-page conformance is claimed.
+
+## 15 December 2026 — team integration branch
+
+- Rachel reported that team access was granted. Fetched upstream: main remains `34bc628`; a new unrelated feat--improve-css branch is available but is not merged into main. Refreshed the fork as well.
+- Created feature/cart-team from upstream/main and cherry-picked only the five cart milestones. Original author and author dates are preserved; hashes change because their parent history excludes the comparator. Mapping: edaf234 → e8750be, 77795d6 → 48d3098, 4df85f9 → 0d44720, 207bdee → c01c3b7, ea4becd → 3e86939. Original fork commits remain available.
+- Confirmed cart and Member 2 integration files match the tested fork milestone before metadata updates. The diff from team main has no Member 4 or shared-layout edits. The working report remains outside the repository.
+- Dry-run push to upstream succeeded with the repository's dedicated reychelle-li SSH key. GitHub connector authentication is still Cofucan, so use the verified Rachel browser session for PR creation.
+- Rechecked state tests (5 passing), cart/browsing browser regression, scoped accessibility checks and real local HTTP journey on this branch. Shared findings and pending manual/deployment checks remain documented; preparing a team branch does not imply teammate approval or a completed merge.

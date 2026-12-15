@@ -319,3 +319,51 @@ function showErrors(errors) {
     errorSummary.hidden = false;
     errorSummary.focus();
 }
+// Check the form, then compare the two products
+compareForm.addEventListener("submit", event => {
+    event.preventDefault();
+    clearErrors();
+
+    const errors = [];
+    if (selectA.value === "") {
+        errors.push({ id: "product-a", message: "Select the first product" });
+    }
+    if (selectB.value === "") {
+        errors.push({ id: "product-b", message: "Select the second product" });
+    }
+    if (errors.length === 0 && selectA.value === selectB.value) {
+        errors.push({ id: "product-b", message: "Select a different second product" });
+    }
+
+    if (errors.length > 0) {
+        resultArea.hidden = true;
+        showErrors(errors);
+        return;
+    }
+
+    showComparison(findProduct(selectA.value), findProduct(selectB.value));
+    document.getElementById("result-heading").focus();
+});
+
+// Swap the two products, and update the table if it is showing
+swapButton.addEventListener("click", () => {
+    const firstValue = selectA.value;
+    selectA.value = selectB.value;
+    selectB.value = firstValue;
+    announce("Products swapped.");
+
+    if (!resultArea.hidden && selectA.value !== "" && selectB.value !== "") {
+        showComparison(findProduct(selectA.value), findProduct(selectB.value));
+    }
+});
+
+// Reset the form and hide the table
+clearButton.addEventListener("click", () => {
+    compareForm.reset();
+    clearErrors();
+    resultArea.hidden = true;
+    resultArea.replaceChildren();
+    history.replaceState(null, "", "compare.html");
+    announce("Comparison cleared.");
+    selectA.focus();
+});

@@ -167,3 +167,39 @@ function addTrafficRow(tbody, heading, productA, productB, nutrient) {
 
     addRow(tbody, heading, cellA, cellB);
 }
+
+// Build the column heading for one product: picture, name and link
+function productHeading(product) {
+    const header = document.createElement("th");
+    header.scope = "col";
+
+    const image = document.createElement("img");
+    image.src = "../../" + product.image.replace(/^\/+/, "");
+    image.alt = "";
+    image.className = "compare-image";
+
+    const link = document.createElement("a");
+    link.href = "../member2/product.html?id=" + encodeURIComponent(product.id);
+    link.textContent = product.name;
+
+    header.append(image, link);
+    return header;
+}
+
+// Turn a list of allergens into readable text
+function allergenText(items) {
+    if (!Array.isArray(items) || items.length === 0) {
+        return "None listed";
+    }
+    return items.map(item => formatLabel(item)).join(", ");
+}
+
+// Turn a halal or kosher value into readable text
+function certificationText(value) {
+    if (value === true) {
+        return "Certified";
+    } else if (value === false) {
+        return "Not certified";
+    }
+    return "Not verified";
+}

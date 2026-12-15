@@ -1,86 +1,201 @@
+/* Main container */
 .main-container {
     display: flex;
-    width: 1100px;
-    background-color: fuchsia;
-    margin: 0 auto;
-    padding: 20px;
     flex-direction: column;
-}
-
-.initial-text{
-    width: 1000px;
+    max-width: 75rem;
+    width: 100%;
     margin: 0 auto;
-    padding: 20px 20px 0 20px;
+    padding: clamp(1rem, 3vw, 2rem);
 }
 
+.initial-text {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.initial-text h1 {
+    color: var(--jarm-dark);
+    margin: 0 0 0.5rem;
+}
+
+.initial-text p {
+    color: var(--text);
+    margin: 0;
+}
+
+/* CContainer to divide the layout */
 .deals-container {
     display: grid;
-    grid-template-columns: 350px 800px;
-    gap: 5px;
+    grid-template-columns: 16rem 1fr;
+    gap: 1.5rem;
     align-items: start;
-    margin-top: 1.2px;
 }
 
+/* Filters (Aside) */
 aside {
-    width: 300px;
-    height: 500px;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid black;
-    background-color: rosybrown;
-    margin: 0 auto;
-    padding-left: 30px;
+    width: 100%;
+    background-color: var(--jarm-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+aside h2 {
+    color: var(--jarm-dark);
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+aside h3 {
+    color: var(--jarm-green);
+    font-size: 1rem;
+    margin: 1rem 0 0.5rem;
 }
 
 aside ul {
     list-style: none;
-    padding-left: 20px;
-    margin: 0px;
+    padding: 0;
+    margin: 0;
 }
 
-main {
-    width: 740px;
-    border: 1px solid green;
-    padding: 10px;
-}
-
-main h3, main h2 {
-    margin-bottom: 10px;
-}
-
-.products-grid {
+/* Tactil minimum of 44px (2.75rem) */
+aside label {
     display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 15px;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    cursor: pointer;
 }
 
-.deal-card, 
-.deal-card figure, 
-.deal-card img {
-    box-sizing: border-box;
+aside input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--jarm-green);
+    cursor: pointer;
 }
 
+/* Reset button */
+.reset-btn {
+    width: 100%;
+    min-height: 2.75rem;
+    margin-top: 1rem;
+    background-color: var(--surface);
+    color: var(--jarm-dark);
+    border: 1px solid var(--jarm-green);
+    border-radius: 0.5rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset-btn:hover,
+.reset-btn:focus-visible {
+    background-color: var(--jarm-green);
+    color: var(--surface);
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* Layout for the main content area, products */
+.deals-content {
+    width: 100%;
+}
+
+.deals-content h2 {
+    color: var(--jarm-dark);
+    margin: 0 0 0.25rem;
+}
+
+/* Content grid for products for each one */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+/* Individual deal card */
 .deal-card {
-    width: 212px;
-    border: 1px solid black;
-    padding: 10px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.deal-card:hover,
+.deal-card:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    border-color: var(--jarm-green);
+}
+
+.deal-card figure {
+    position: relative;
+    margin: 0 0 0.75rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
 }
 
 .deal-card img {
     width: 100%;
-    height: 140px;
-    border: 1px solid black;
+    height: 9rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
     display: block;
-    margin-bottom: 5px;
 }
 
-.deal-card figure {
-    margin: 0 0 10px 0;
-    border-bottom: 1px solid black;
-    padding-bottom: 5px;
+/* Label for the deal with discount, high contrast */
+.deal-card figcaption {
+    display: inline-block;
+    margin-top: 0.5rem;
+    background-color: var(--jarm-dark);
+    color: var(--surface);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.35rem;
+}
+
+.deal-card h3 {
+    color: var(--jarm-dark);
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
 }
 
 .old-price {
     text-decoration: line-through;
+    color: #555e58;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.deal-price {
+    color: var(--jarm-green);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0.2rem 0 0.75rem;
+}
+
+/* Add to Cart button */
+.deal-card button {
+    width: 100%;
+    min-height: 2.75rem;
+    background-color: var(--jarm-green);
+    color: var(--surface);
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.deal-card button:hover,
+.deal-card button:focus-visible {
+    background-color: var(--jarm-dark);
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
 }

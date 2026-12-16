@@ -391,7 +391,6 @@ function displayProducts(products) {
         link.addEventListener("click", rememberFilters);
 
         article.appendChild(link);
-        article.appendChild(createCartLink(product));
         item.appendChild(article);
         productGrid.appendChild(item);
     });

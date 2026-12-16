@@ -1,6 +1,6 @@
 # Member 3 contribution and submission checklist
 
-Updated 15 December 2026. This is a preparation record, not a claim that submission or team integration is complete.
+Updated 16 December 2026. This is a preparation record, not a claim that submission or team integration is complete.
 
 ## Contribution manifest
 
@@ -9,7 +9,6 @@ Updated 15 December 2026. This is a preparation record, not a claim that submiss
 | cart.html, cart.css, cart.js | Cart page, quantities, totals, state rendering, messages and focus handling | Member 3 implementation |
 | cart-state.js | Validation, integer-pence totals, persistence/recovery and reusable API | Member 3 implementation |
 | cart-link.js, cart-link.css | Eligible-product Add to cart links and scoped link styling | Member 3 implementation |
-| ../member2/catalogue.html and catalogue.js | Load cart assets and append product-specific cart links | Small integration additions; Angel's catalogue remains Angel's work |
 | ../member2/product.html and product.js | Load cart assets and show a product-specific cart action | Small integration additions; Angel's product-details page remains Angel's work |
 | tests/, evidence/, CART_PLAN.md, README.md, DEVELOPMENT_LOG.md, ACCESSIBILITY_EVALUATION.md | Reproducible tests, observed results, decisions and limitations | Cart evidence; shared findings are identified separately |
 | Shared assets/data, CSS, layout components and images | Required to run and evaluate the complete journey | Team dependencies; not claimed as Rachel's work |
@@ -22,7 +21,7 @@ The Word report and editable prose are stored outside the repository in the work
 - [x] Working cart, browsing integration and accessibility refinement merged through fork PRs #2–#4.
 - [x] Five dependency-free state tests; request-routed browser regression; five cart-state axe scans and one whole-page scan.
 - [x] Live storage-loss warning: custom regression failed before the fix and passed after it. No screen-reader result is implied.
-- [x] Real local HTTP browsing-to-cart journey, shared file loading, reload protection and cart CSP checks. Evidence: evidence/cart-http-2026-12-15.json.
+- [x] Real local HTTP browsing-to-cart journey, shared file loading, reload protection and cart CSP checks. Evidence: evidence/cart-http-2026-12-16.json.
 - [x] Shared contrast, label/name and overflow findings documented, with manual checks distinguished from automated results.
 - [x] Revised report references, figures and evidence table; each rendered page visually reviewed.
 

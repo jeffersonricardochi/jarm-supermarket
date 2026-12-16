@@ -1,4 +1,4 @@
-/* Shared cart entry point, scoped to avoid changing product-card navigation. */
+#product-cart-action { text-align: end; }
 a.cart-entry-link {
     display: inline-flex;
     align-items: center;

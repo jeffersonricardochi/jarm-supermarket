@@ -58,9 +58,22 @@ const products=JSON.parse(fs.readFileSync(path.join(root,'assets/data/products.j
  // A new context tests the actual browsing-to-cart journey with storage enabled.
  const journey=await context.newPage();journey.on('pageerror',e=>errors.push(e.message));
  await journey.goto('http://jarm.test/modules/member2/catalogue.html');
- await journey.getByRole('link',{name:'Add to cart: Red Apples',exact:true}).waitFor();
- assert.equal(await journey.locator('.product-card-link a').count(),0,'Cart links must not be nested inside product-detail links');
- await journey.getByRole('link',{name:'Add to cart: Red Apples',exact:true}).focus();await journey.keyboard.press('Enter');
+ const apple = journey.locator('a[href="product.html?id=P001"]');
+ await apple.waitFor();
+ assert.equal(await journey.locator('.cart-entry-link, a[href*="cart.html?add="]').count(), 0);
+ await apple.press('Enter');
+ const add = journey.getByRole('link', {name: /^Add to cart: Red Apples/});
+ await add.waitFor();
+ assert.equal(await journey.locator('.cart-entry-link').count(), 1);
+ assert.equal(await journey.locator('.product-facts + #product-cart-action a').count(), 1);
+ for (const width of [320, 1280]) {
+  await journey.setViewportSize({width, height: 800});
+  const facts = await journey.locator('.product-facts').boundingBox();
+  const action = await add.boundingBox();
+  assert.ok(action.y >= facts.y + facts.height, 'Action follows availability');
+  assert.ok(Math.abs(action.x + action.width - facts.x - facts.width) < 2, 'Action aligns with facts on the right');
+ }
+ await add.press('Enter');
  await journey.waitForURL('**/modules/member3/cart.html');
  await journey.waitForFunction(()=>!document.querySelector('#cart-controls').disabled);
  assert.equal(await journey.locator('#quantity-P001').inputValue(),'1');
@@ -68,7 +81,7 @@ const products=JSON.parse(fs.readFileSync(path.join(root,'assets/data/products.j
  await journey.reload();await journey.waitForFunction(()=>!document.querySelector('#cart-controls').disabled);
  assert.equal(await journey.locator('#quantity-P001').inputValue(),'1','Reload must not add twice');
  await journey.goto('http://jarm.test/modules/member2/product.html?id=P002');
- await journey.getByRole('link',{name:'Add to cart: Bananas',exact:true}).click();
+ await journey.getByRole('link',{name:/^Add to cart: Bananas/}).click();
  await journey.waitForURL('**/modules/member3/cart.html');
  await journey.waitForFunction(()=>document.querySelector('#cart-total').textContent==='£3.14');
  if(process.env.CART_INTEGRATION_SCREENSHOT) await journey.locator('main').screenshot({path:process.env.CART_INTEGRATION_SCREENSHOT});
@@ -90,12 +103,12 @@ const products=JSON.parse(fs.readFileSync(path.join(root,'assets/data/products.j
  // The original page has storage blocked by an init script. Navigation handoff
  // must still add a product for the current visit and consume the URL request.
  await page.goto('http://jarm.test/modules/member2/product.html?id=P002');
- await page.getByRole('link',{name:'Add to cart: Bananas',exact:true}).click();
+ await page.getByRole('link',{name:/^Add to cart: Bananas/}).click();
  await page.waitForURL('**/modules/member3/cart.html');await loaded();
  assert.equal(await page.locator('#cart-total').textContent(),'£1.25');
  assert.match(await page.locator('#cart-persistence').textContent(),/visit only/);
  await journey.close();
- console.log('PASS: keyboard catalogue → cart, product details → cart, one-time URL consumption, invalid/repeated requests, unavailable product and storage-blocked handoff.');
+ console.log('PASS: keyboard catalogue → product → cart, product details → cart, one-time URL consumption, invalid/repeated requests, unavailable product and storage-blocked handoff.');
  fail=true;await page.reload();await page.waitForFunction(()=>document.querySelector('#cart-status').textContent.includes('could not be loaded'));
  assert.equal(await page.locator('#cart-controls').evaluate(el=>el.disabled),true);
  assert.deepEqual(errors,[]);

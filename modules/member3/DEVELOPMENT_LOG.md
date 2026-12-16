@@ -52,3 +52,9 @@
 - Confirmed cart and Member 2 integration files match the tested fork milestone before metadata updates. The diff from team main has no Member 4 or shared-layout edits. The working report remains outside the repository.
 - Dry-run push to upstream succeeded with the repository's dedicated reychelle-li SSH key. GitHub connector authentication is still Cofucan, so use the verified Rachel browser session for PR creation.
 - Rechecked state tests (5 passing), cart/browsing browser regression, scoped accessibility checks and real local HTTP journey on this branch. Shared findings and pending manual/deployment checks remain documented; preparing a team branch does not imply teammate approval or a completed merge.
+
+## 16 December 2026 — PR #51 review
+
+Following [Angel’s review](https://github.com/jeffersonricardochi/jarm-supermarket/pull/51#issuecomment-7765996616), restored both catalogue files to team main. A shopper now opens product details before adding an item. This adds one step but preserves the tested card layout. The single action follows availability and aligns right at 320 and 1280 CSS pixels.
+
+Five state tests, browser regression, local HTTP and scoped axe checks passed. The [new HTTP result](evidence/cart-http-2026-12-16.json) supersedes the earlier direct catalogue journey. Shared page findings remain open.

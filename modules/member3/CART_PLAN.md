@@ -18,7 +18,7 @@ Implement `cart.html`, `cart.js`, `cart.css`, a small reusable cart-state script
 ### Current integration baseline
 
 - At initial planning, the shared header linked to a missing cart page. The cart page is now implemented.
-- Catalogue/product details use `assets/data/products.json`. Add-to-cart browsing links are implemented and merged into Rachel's fork; teammate review remains pending.
+- The catalogue and product details use `assets/data/products.json`. Only product details loads the cart integration in team PR #51.
 - Use existing HTML/CSS/vanilla JavaScript, shared layout, global tokens and external deferred scripts compatible with the CSP.
 - Coordinate add-to-cart controls with Angel before editing Member 2 files. Coordinate a cart interface with Muhammad if his comparator needs it. No messages or interface agreements have been completed.
 - Keep the cart independently testable while integration is pending: include a clearly labelled product selector and Add to cart control on the cart page, using the actual catalogue.
@@ -69,7 +69,7 @@ Report target: 2,400–2,500 words with Harvard references, personal contributio
 
 - Role review completed; working focus changed to Member 3 by Rachel's instruction.
 - Comparator preserved. Working cart milestone implemented on 14 December: add/update/remove, accurate totals, persistence/fallback and responsive keyboard checks. See DEVELOPMENT_LOG.md and README.md.
-- Browsing integration implemented on 15 December and tested on the fork: catalogue/product links hand one product to the cart, including with storage blocked. Pending teammate review.
+- On 16 December, Angel requested a product-details-only action in [PR #51](https://github.com/jeffersonricardochi/jarm-supermarket/pull/51#issuecomment-7765996616). The revised journey opens details before adding a product.
 - PR #3 merged on Rachel's fork. Accessibility milestone on 15 December: five scoped axe scans, one whole-page scan, keyboard/error assertions and live storage-loss warning fix. See ACCESSIBILITY_EVALUATION.md for evidence and limits.
 - PR #4 merged. Added a passing real local HTTP journey and revised the Word report with actual results, screenshots and references; submission checklist identifies remaining work. Corrected the scan count: five cart states plus one whole-page scan, not six cart states.
 - Rachel reported team access on 15 December. A dry-run push succeeded using the dedicated SSH key. Prepared feature/cart-team directly from upstream/main with cart commits only; the diff contains Member 3 work and four small Member 2 integration edits, with no Member 4 changes.

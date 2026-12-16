@@ -1,0 +1,15 @@
+{
+  "testedAt": "2026-12-16T12:29:04.434Z",
+  "browser": "159.0.8154.59",
+  "serving": "Ephemeral local HTTP server, repository root, real file requests; no public deployment evaluated",
+  "checks": [
+    "keyboard catalogue-to-product-to-cart",
+    "product-details-to-cart",
+    "shared layout loaded",
+    "subtotal £3.14",
+    "reload retains quantities without duplicate add"
+  ],
+  "pageErrors": [],
+  "badResponses": [],
+  "cartCspViolations": []
+}

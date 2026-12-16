@@ -61,3 +61,7 @@ CART_A11Y_REPORT=/tmp/cart-a11y.json node modules/member3/tests/cart.accessibili
 ```
 
 If dependencies are outside normal module resolution, set `NODE_PATH` for Playwright and `AXE_CORE_PATH` to the absolute path of `axe-core/axe.min.js`. `PLAYWRIGHT_EXECUTABLE_PATH` can select installed Chrome. `CART_A11Y_SCREENSHOT` optionally captures main content. The accessibility suite fails on cart main-content violations, overflow or failed interaction assertions; shared findings remain visible in the report rather than being silently excluded.
+
+### Product details revision on 16 December
+
+The revised keyboard test activates the catalogue product link with Enter, then activates the single Add to cart link below availability. It checks right alignment at 320 and 1280 CSS pixels. The [local HTTP run](evidence/cart-http-2026-12-16.json) passed. Cart axe results were unchanged. Those scans do not assess the product details page.

@@ -9,7 +9,7 @@ window.createCartLink = function createCartLink(product) {
     if (eligible) {
         element.href = "../member3/cart.html?add=" + encodeURIComponent(product.id);
         element.textContent = "Add to cart";
-        element.setAttribute("aria-label", `Add to cart: ${product.name}`);
+        element.setAttribute("aria-label", `Add to cart: ${product.name} (adds one pack and opens your cart)`);
     } else {
         element.textContent = "Unavailable to add";
     }

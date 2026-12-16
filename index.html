@@ -48,90 +48,20 @@
         </section>
 
         <section class="daily-products">
-            
-            <div class="site-container">
+          <div class="site-container">
+              <h2>Products of the Day</h2>
+              <p>Discover today's fresh picks.</p>
+              
+              <div class="cards-carousel">
+                  <button type="button" class="arrow-button prev" aria-label="Previous" onclick="moveCards(-1)">❮</button>
                 
-                <h2>Products of the Day</h2>
-                <p>Discover today's fresh picks.</p><br> 
-                
-                <div class="cards-carousel">
-                    <button type="button" class="arrow-button prev" aria-label="Previous" onclick="moveCards(-1)">&#10094;</button>
-                  
-                    <div class="cards-track" id="cardsMove">
-                      <article class="product-card">
-                        <div class="product-card-img">
-                          <img src="assets/images/products/cherry-tomatoes.jpg" alt="Fresh tomatoes">
-                        </div>
-                        <div class="product-card-cover">
-                          <h3>Cherry Tomatoes</h3>
-                          <p>Sweet, juicy, and vine-ripened</p>
-                        </div>
-                      </article>
-                  
-                      <article class="product-card">
-                        <div class="product-card-img">
-                          <img src="assets/images/products/salmon-fillets.jpg" alt="Fresh tomatoes">
-                        </div>
-                        <div class="product-card-cover">
-                          <h3>Salmon Fillets </h3>
-                          <p>Fresh, tender, and rich in Omega-3</p>
-                        </div>
-                      </article>
-                  
-                      <article class="product-card">
-                        <div class="product-card-img">
-                          <img src="assets/images/products/bananas.jpg" alt="Fresh tomatoes">
-                        </div>
-                        <div class="product-card-cover">
-                          <h3>Bananas</h3>
-                          <p>Naturally sweet and ready to eat</p>
-                        </div>
-                      </article>
-                  
-                      <article class="product-card">
-                        <div class="product-card-img">
-                          <img src="assets/images/products/red-apples.jpg" alt="Fresh tomatoes">
-                        </div>
-                        <div class="product-card-cover">
-                          <h3>Red Apples</h3>
-                          <p>Crisp, refreshing, and orchard-fresh</p>
-                        </div>
-                      </article>
-                  
-                      <article class="product-card">
-                        <div class="product-card-img">
-                          <img src="assets/images/products/broccoli.jpg" alt="Fresh tomatoes">
-                        </div>
-                        <div class="product-card-cover">
-                          <h3>Broccoli</h3>
-                          <p>Crunchy, green, and packed with vitamins</p>
-                        </div>
-                      </article>
-                  
-                      <article class="product-card">
-                        <div class="product-card-img">
-                          <img src="assets/images/products/butter-croissants.jpg" alt="Fresh tomatoes">
-                        </div>
-                        <div class="product-card-cover">
-                          <h3>Butter Croissants</h3>
-                          <p>Flaky, golden, and freshly baked</p>
-                        </div>
-                      </article>
-
-                      <article class="product-card">
-                        <div class="product-card-img">
-                          <img src="assets/images/products/frozen-berries.jpg" alt="Fresh tomatoes">
-                        </div>
-                        <div class="product-card-cover">
-                          <h3>Frozen Berries</h3>
-                          <p>Sweet mixed berries, ideal for smoothies</p>
-                        </div>
-                      </article>
-                    </div>
-                  
-                    <button type="button" class="arrow-button next" aria-label="Next" onclick="moveCards(1)">&#10095;</button>
+                  <div class="cards-track" id="cardsMove">
+                      <p>Loading daily picks...</p>
                   </div>
-            </div>
+                
+                  <button type="button" class="arrow-button next" aria-label="Next" onclick="moveCards(1)">❯</button>
+              </div>
+          </div>
         </section>
         <section class="social-assistance-banner">
             <article class="social-assistance-banner-card">
@@ -165,156 +95,13 @@
 
         <section class="recipes-section">
             <div class="recipes-header">
-              <h2>Cook with us!</h2>
-              <a href="/index.html" class="all-recipes-link">All recipes &#10095;</a>
-            </div>
-          
-            <div class="recipes-grid">
-              
-              <article class="recipe-card" role="button" tabindex="0" onclick="document.getElementById('recipeModal1').showModal()">
-                <img src="assets/images/recipes/roast-turkey.jpg" alt="Traditional Roast Turkey Crown">
-                <div class="recipe-card-body">
-                  <h3>Traditional Roast Turkey Crown</h3>
-                  <div class="recipe-tags">
-                    <span class="badge">Main</span>
-                    <span class="badge">&#9201; 1h20</span>
-                  </div>
-                </div>
-              </article>
-          
-              <article class="recipe-card" role="button" tabindex="0" onclick="document.getElementById('recipeModal2').showModal()">
-                <img src="assets/images/recipes/sugar-plums.jpg" alt="Old-Fashioned Sugar Plums">
-                <div class="recipe-card-body">
-                  <h3>Old-Fashioned Sugar Plums</h3>
-                  <div class="recipe-tags">
-                    <span class="badge">Sweet Treat</span>
-                    <span class="badge">&#9201; 15min</span>
-                  </div>
-                </div>
-              </article>
-          
-              <article class="recipe-card" role="button" tabindex="0" onclick="document.getElementById('recipeModal3').showModal()">
-                <img src="assets/images/recipes/bunuelos.jpg" alt="Mexican Buñuelos de Viento">
-                <div class="recipe-card-body">
-                  <h3>Mexican Buñuelos de Viento</h3>
-                  <div class="recipe-tags">
-                    <span class="badge">Dessert</span>
-                    <span class="badge">&#9201; 15min</span>
-                  </div>
-                </div>
-              </article>
-          
-              <article class="recipe-card" role="button" tabindex="0" onclick="document.getElementById('recipeModal4').showModal()">
-                <img src="assets/images/recipes/sorrel.png" alt="Caribbean Holiday Sorrel Punch">
-                <div class="recipe-card-body">
-                  <h3>Caribbean Holiday Sorrel Punch</h3>
-                  <div class="recipe-tags">
-                    <span class="badge">Drink</span>
-                    <span class="badge">&#9201; 20min</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-
-
+                <h2>Cook with us!</h2>
+                <a href="/index.html" class="all-recipes-link">All recipes ❯</a>
+            </div>          
+            <div class="recipes-grid" id="recipesGrid"></div>
+        </section>
         <!-- Dialogs -->
-        <dialog id="popup1" class="simple-popup">
-            <h3>Giving is loving</h3>
-            <p>This is our call to help our  society starting from the nearest and dearest.</p>
-            <p>For every 100£ that you buy Jarm will donate 10£ to a local non-profit Organization.</p>
-            <button type="button" onclick="document.getElementById('popup1').close()">Close</button>
-        </dialog>
-        
-        <dialog id="popup2" class="simple-popup">
-            <h3>Every effort counts to avoid food waste and contribute our community</h3>
-            <p>Every day from 8pm until 9pm all lactose products, fruits and vegetables will be 20% off. Additionaly other goods due to expire the same day or next day will be 40% off.</p>
-            <p>All products included in this discount will have a tag specifying the final price. Those products that do not have the tag are not included in the campaign.</p>
-            <button type="button" onclick="document.getElementById('popup2').close()">Close</button>
-        </dialog>
-
-        <dialog id="recipeModal1" class="recipe-modal">
-            <div class="modal-content">
-            <h3>Traditional Roast Turkey Crown - Main</h3>
-            <h4>Ingredients:</h4>
-            <ul>
-                <li>1 turkey crown (approx. 2–2.5 kg)</li>
-                <li>50g softened butter</li>
-                <li>1 tbsp chopped thyme</li>
-                <li>Salt and pepper (to taste)</li>
-            </ul>
-            <h4>Steps:</h4>
-            <ol>
-                <li>Preheat your oven to 190°C.</li>
-                <li>Mix the herbs into the butter, then rub it generously all over the turkey skin and under the skin fold.</li>
-                <li>Season with salt and pepper.</li>
-                <li>Bake for 1 hour and 20 minutes.</li>
-            </ol>
-            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal1').close()">Close</button>
-            </div>
-        </dialog>
-        
-        <dialog id="recipeModal2" class="recipe-modal">
-            <div class="modal-content">
-            <h3>Old-Fashioned Sugar Plums - Sweet Treat</h3>
-            <h4>Ingredients:</h4>
-            <ul>
-                <li>1 cup walnuts (toasted)</li>
-                <li>1 cup prunes</li>
-                <li>1/2 cup dates</li>
-                <li>1/2 tsp cinnamon</li>
-                <li>Granulated sugar for rolling</li>
-            </ul>
-            <h4>Steps:</h4>
-            <ol>
-                <li>Mix the toasted walnuts, prunes and dates into a food processor until finely chopped.</li>
-                <li>Add the cinnamon along with a splash of honey.</li>
-                <li>Roll the dough into bite-sized balls and coat them in granulated sugar.</li>
-            </ol>
-            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal2').close()">Close</button>
-            </div>
-        </dialog>
-        
-        <dialog id="recipeModal3" class="recipe-modal">
-            <div class="modal-content">
-            <h3>Mexican Buñuelos de Viento - Dessert</h3>
-            <h4>Ingredients:</h4>
-            <ul>
-                <li>6 flour tortillas (skip making dough from scratch)</li>
-                <li>Neutral oil for frying</li>
-                <li>1/2 cup granulated sugar</li>
-                <li>1 tbsp ground cinnamon</li>
-            </ul>
-            <h4>Steps:</h4>
-            <ol>
-                <li>Whisk the sugar and cinnamon together in a shallow dish.</li>
-                <li>Cut the flour tortillas into quarters or festive shapes using a cookie cutter.</li>
-                <li>Fry the tortilla pieces for 30–45 seconds per side until puffed and golden brown.</li>
-                <li>Immediately remove the crisp tortillas and coat them with cinnamon-sugar.</li>
-            </ol>
-            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal3').close()">Close</button>
-            </div>
-        </dialog>
-        
-        <dialog id="recipeModal4" class="recipe-modal">
-            <div class="modal-content">
-            <h3>Caribbean Holiday Sorrel Punch - Drink</h3>
-            <h4>Ingredients:</h4>
-            <ul>
-                <li>4 hibiscus tea bags</li>
-                <li>1 thumb of fresh ginger (sliced)</li>
-                <li>1 cinnamon stick</li>
-                <li>2–3 tbsp sugar or honey</li>
-            </ul>
-            <h4>Steps:</h4>
-            <ol>
-                <li>Boil 4 cups of water and add the hibiscus, ginger slices, and cinnamon stick.</li>
-                <li>Cover the pot, and let it steep for 15 or more minutes (to taste).</li>
-                <li>Strain the liquid into a pitcher, stir in the sugar until dissolved, and chill in the fridge. Serve cold over ice.</li>
-            </ol>
-            <button type="button" class="close-modal-btn" onclick="document.getElementById('recipeModal4').close()">Close</button>
-            </div>
-        </dialog>
+        <div id="recipesModalsContainer"></div>
 
     </main>
 

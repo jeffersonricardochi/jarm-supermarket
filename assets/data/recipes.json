@@ -1,0 +1,77 @@
+[
+  {
+    "id": "recipeModal1",
+    "title": "Traditional Roast Turkey Crown",
+    "category": "Main",
+    "time": "1h20",
+    "image": "/assets/images/recipes/roast-turkey.jpg",
+    "ingredients": [
+      "1 turkey crown (approx. 2–2.5 kg)",
+      "50g softened butter",
+      "1 tbsp chopped thyme",
+      "Salt and pepper (to taste)"
+    ],
+    "steps": [
+      "Preheat your oven to 190°C.",
+      "Mix the herbs into the butter, then rub it generously all over the turkey skin and under the skin fold.",
+      "Season with salt and pepper.",
+      "Bake for 1 hour and 20 minutes."
+    ]
+  },
+  {
+    "id": "recipeModal2",
+    "title": "Old-Fashioned Sugar Plums",
+    "category": "Sweet Treat",
+    "time": "15min",
+    "image": "/assets/images/recipes/sugar-plums.jpg",
+    "ingredients": [
+      "1 cup walnuts (toasted)",
+      "1 cup prunes",
+      "1/2 cup dates",
+      "1/2 tsp cinnamon",
+      "Granulated sugar for rolling"
+    ],
+    "steps": [
+      "Mix the toasted walnuts, prunes and dates into a food processor until finely chopped.",
+      "Add the cinnamon along with a splash of honey.",
+      "Roll the dough into bite-sized balls and coat them in granulated sugar."
+    ]
+  },
+  {
+    "id": "recipeModal3",
+    "title": "Mexican Buñuelos de Viento",
+    "category": "Dessert",
+    "time": "15min",
+    "image": "/assets/images/recipes/bunuelos.jpg",
+    "ingredients": [
+      "6 flour tortillas (skip making dough from scratch)",
+      "Neutral oil for frying",
+      "1/2 cup granulated sugar",
+      "1 tbsp ground cinnamon"
+    ],
+    "steps": [
+      "Whisk the sugar and cinnamon together in a shallow dish.",
+      "Cut the flour tortillas into quarters or festive shapes using a cookie cutter.",
+      "Fry the tortilla pieces for 30–45 seconds per side until puffed and golden brown.",
+      "Immediately remove the crisp tortillas and coat them with cinnamon-sugar."
+    ]
+  },
+  {
+    "id": "recipeModal4",
+    "title": "Caribbean Holiday Sorrel Punch",
+    "category": "Drink",
+    "time": "20min",
+    "image": "/assets/images/recipes/sorrel.png",
+    "ingredients": [
+      "4 hibiscus tea bags",
+      "1 thumb of fresh ginger (sliced)",
+      "1 cinnamon stick",
+      "2–3 tbsp sugar or honey"
+    ],
+    "steps": [
+      "Boil 4 cups of water and add the hibiscus, ginger slices, and cinnamon stick.",
+      "Cover the pot, and let it steep for 15 or more minutes (to taste).",
+      "Strain the liquid into a pitcher, stir in the sugar until dissolved, and chill in the fridge. Serve cold over ice."
+    ]
+  }
+]

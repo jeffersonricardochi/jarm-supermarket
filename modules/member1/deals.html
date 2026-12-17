@@ -27,9 +27,16 @@
               <h2>Filters</h2>
               <button type="button" id="reset-filters-btn" class="reset-btn">Reset Filters</button>
             </div>
-          <form id="deals-filter-form">
-            <section>
-                <h3>Discount Type</h3>
+        <div class="deals-cart-summary" aria-live="polite">
+            <h3>Your Basket (<span id="deals-cart-count">0</span>)</h3>
+            <ul id="deals-cart-list">
+                <li>No items added yet.</li>
+            </ul>
+            <a href="/modules/member3/cart.html" class="go-cart-button">Go to Cart</a>
+        </div>
+        <form id="deals-filter-form">
+            <fieldset>
+                <legend>Discount Type</legend>
                 <ul>
                     <li>
                         <label>
@@ -50,31 +57,30 @@
                         </label>
                     </li>
                 </ul>
-            </section>
-        
-            <section>
-                <h3>Price Range</h3>
+            </fieldset>
+            <fieldset>
+                <legend>Price Range</legend>
                 <ul>
                     <li>
                         <label>
-                            <input type="checkbox" name="price" value="under-25">
-                            Under £50
+                            <input type="checkbox" name="price" value="under-1">
+                            Under £1
                         </label>
                     </li>
                     <li>
                         <label>
-                            <input type="checkbox" name="price" value="25-to-50">
-                            £50 to £100
+                            <input type="checkbox" name="price" value="1-to-5">
+                            £1 to £5
                         </label>
                     </li>
                     <li>
                         <label>
-                            <input type="checkbox" name="price" value="over-50">
-                            Over £100
+                            <input type="checkbox" name="price" value="over-5">
+                            Over £5
                         </label>
                     </li>
                 </ul>
-            </section>
+            </fieldset>
         </form>
         </aside>
 

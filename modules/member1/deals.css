@@ -47,10 +47,17 @@ aside h2 {
     font-size: 1.25rem;
 }
 
-aside h3 {
+aside fieldset {
+    border: none;
+    padding: 0;
+    margin: 1rem 0 0;
+}
+
+aside legend {
     color: var(--jarm-green);
+    font-weight: 700;
     font-size: 1rem;
-    margin: 1rem 0 0.5rem;
+    margin-bottom: 0.5rem;
 }
 
 aside ul {
@@ -175,7 +182,7 @@ aside input[type="checkbox"] {
 
 .deal-price {
     color: var(--jarm-green);
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: 700;
     margin: 0.2rem 0 0.75rem;
 }
@@ -196,6 +203,76 @@ aside input[type="checkbox"] {
 .deal-card button:hover,
 .deal-card button:focus-visible {
     background-color: var(--jarm-dark);
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* Products added to cart */
+.deals-cart-summary {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.deals-cart-summary h3 {
+    color: var(--jarm-dark);
+    margin: 0 0 0.5rem;
+}
+
+#deals-cart-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+}
+
+#deals-cart-list li {
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.go-cart-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 2.75rem;
+    background-color: var(--jarm-dark);
+    color: var(--surface);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 0.5rem;
+}
+
+.go-cart-btn:hover,
+.go-cart-btn:focus-visible {
+    background-color: var(--jarm-green);
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+li.basket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+button.remove-item-button{
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    background-color: var(--jarm-dark);
+    color: var(--surface);
+}
+
+button.remove-item-button:hover,
+button.remove-item-button:focus-visible {
+    background-color: var(--jarm-green);
     outline: 3px solid var(--focus);
     outline-offset: 2px;
 }

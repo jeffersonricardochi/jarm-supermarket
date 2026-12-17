@@ -1,6 +1,22 @@
 let allDeals = [];
 
+/** Initialize page after DOM is loaded */
+document.addEventListener("DOMContentLoaded", () => {
+    loadDeals();
+
+    const filterForm = document.getElementById("deals-filter-form");
+    if (filterForm) {
+        filterForm.addEventListener("change", applyFilters);
+    }
+
+    const resetBtn = document.getElementById("reset-filters-btn");
+    if (resetBtn) {
+        resetBtn.addEventListener("click", resetFilters);
+    }
+});
+
 async function loadDeals() {
+    updateCartSummary();
     const grid = document.getElementById("deals-grid");
     if (!grid) return;
 
@@ -137,9 +153,9 @@ function applyFilters() {
         const effectivePrice = product.dealType === "50-off" ? product.price / 2 : product.price;
 
         let matchesPrice = checkedPrices.length === 0;
-        if (checkedPrices.includes("under-5") && effectivePrice < 5) matchesPrice = true;
-        if (checkedPrices.includes("5-to-15") && effectivePrice >= 5 && effectivePrice <= 15) matchesPrice = true;
-        if (checkedPrices.includes("over-15") && effectivePrice > 15) matchesPrice = true;
+        if (checkedPrices.includes("under-1") && effectivePrice < 1) matchesPrice = true;
+        if (checkedPrices.includes("1-to-5") && effectivePrice >= 1 && effectivePrice <= 5) matchesPrice = true;
+        if (checkedPrices.includes("over-5") && effectivePrice > 5) matchesPrice = true;
 
         return matchesDiscount && matchesPrice;
     });
@@ -172,6 +188,8 @@ function addToCart(product, finalPrice, button) {
 
     localStorage.setItem("jarm_cart", JSON.stringify(cart));
 
+    updateCartSummary();
+
     const originalText = button.textContent;
     button.textContent = "Added!";
     setTimeout(() => {
@@ -179,16 +197,46 @@ function addToCart(product, finalPrice, button) {
     }, 1000);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    loadDeals();
+function updateCartSummary() {
+    const list = document.getElementById("deals-cart-list");
+    const countBadge = document.getElementById("deals-cart-count");
+    if (!list || !countBadge) return;
 
-    const filterForm = document.getElementById("deals-filter-form");
-    if (filterForm) {
-        filterForm.addEventListener("change", applyFilters);
+    const cart = JSON.parse(localStorage.getItem("jarm_cart")) || [];
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    countBadge.textContent = totalItems;
+
+    list.innerHTML = "";
+
+    if (cart.length === 0) {
+        const emptyLi = document.createElement("li");
+        emptyLi.textContent = "No items added yet.";
+        list.appendChild(emptyLi);
+        return;
     }
 
-    const resetBtn = document.getElementById("reset-filters-btn");
-    if (resetBtn) {
-        resetBtn.addEventListener("click", resetFilters);
-    }
-});
+    cart.forEach(item => {
+        const li = document.createElement("li");
+        li.className = "basket-item";
+
+        const text = document.createElement("span");
+        text.textContent = `${item.quantity}x ${item.name} (£${(item.price * item.quantity).toFixed(2)})`;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "remove-item-button";
+        removeBtn.textContent = "✕";
+        removeBtn.setAttribute("aria-label", `Remove ${item.name} from basket`);
+        removeBtn.addEventListener("click", () => removeFromCart(item.id));
+
+        li.append(text, removeBtn);
+        list.appendChild(li);
+    });
+}
+
+function removeFromCart(productId) {
+    let cart = JSON.parse(localStorage.getItem("jarm_cart")) || [];
+    cart = cart.filter(item => item.id !== productId);
+    localStorage.setItem("jarm_cart", JSON.stringify(cart));
+    updateCartSummary();
+}
